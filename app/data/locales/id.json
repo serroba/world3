@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "Bandingkan dengan skenario standar",
   "advanced.reset": "Reset",
   "advanced.slider_aria": "Slider {name}",
+  "advanced.control_hint.pyear": "Tahun peralihan untuk setiap konstanta kebijakan berpasangan \"1/2\" (mis. nruf1 → nruf2). Konstanta tanpa pasangan berlaku sejak 1900. Untuk menjaga simulasi standar tidak berubah hingga suatu tahun, gunakan tahun intervensi.",
+  "advanced.control_hint.diverge_year": "Opsional. Jika diatur, semua perubahan Anda baru berlaku setelah tahun ini, sehingga sejarah hingga tahun itu sama persis dengan simulasi standar. Biarkan 1900 untuk menerapkan perubahan sejak awal.",
   "calibrate.title": "Kalibrasi & validasi",
   "calibrate.intro_html": "Kalibrasi konstanta model dan validasi output simulasi terhadap observasi dunia nyata dari <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID).",
   "calibrate.section_title": "Kalibrasi konstanta dari OWID",

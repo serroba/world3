@@ -145,6 +145,8 @@
   "advanced.compare_with_standard": "Összehasonlítás a standard futtatással",
   "advanced.reset": "Visszaállítás",
   "advanced.slider_aria": "{name} csúszka",
+  "advanced.control_hint.pyear": "Váltási év minden párosított „1/2” szakpolitikai konstanshoz (pl. nruf1 → nruf2). A pár nélküli konstansok 1900-tól érvényesek. Ha a standard futást egy adott évig változatlanul szeretnéd tartani, használd a beavatkozási évet.",
+  "advanced.control_hint.diverge_year": "Opcionális. Ha be van állítva, a módosítások csak ezen év után lépnek életbe, így az addigi történet pontosan megegyezik a standard futással. Hagyd 1900-on, hogy a módosítások a kezdettől érvényesek legyenek.",
   "calibrate.title": "Kalibrálás és validálás",
   "calibrate.intro_html": "Modellkonstansok kalibrálása és szimulációs kimenet validálása valós megfigyelésekhez az <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID) alapján.",
   "calibrate.section_title": "Konstansok kalibrálása OWID-ból",

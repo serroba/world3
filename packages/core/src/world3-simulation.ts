@@ -171,6 +171,8 @@ export function simulateWorld3(options: World3SimulationOptions): SimulationResu
       fioac2: c(consts, "fioac2"),
       iopcd: c(consts, "iopcd"),
       iet: c(consts, "iet"),
+      fcaortm: c(consts, "fcaortm"),
+      llmytm: c(consts, "llmytm"),
       fcest: c(consts, "fcest"),
       hsid: c(consts, "hsid"),
       ieat: c(consts, "ieat"),

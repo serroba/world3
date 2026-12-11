@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "मानक परिदृश्य से तुलना",
   "advanced.reset": "रीसेट",
   "advanced.slider_aria": "{name} स्लाइडर",
+  "advanced.control_hint.pyear": "हर युग्मित \"1/2\" नीति स्थिरांक (जैसे nruf1 → nruf2) के बदलने का वर्ष। बिना जोड़ी वाले स्थिरांक 1900 से लागू होते हैं। किसी वर्ष तक मानक रन को अपरिवर्तित रखने के लिए हस्तक्षेप वर्ष का उपयोग करें।",
+  "advanced.control_hint.diverge_year": "वैकल्पिक। सेट करने पर आपके सभी बदलाव इस वर्ष के बाद ही लागू होते हैं, इसलिए उस वर्ष तक का इतिहास मानक रन से बिल्कुल मेल खाता है। शुरुआत से बदलाव लागू करने के लिए 1900 पर छोड़ें।",
   "calibrate.title": "कैलिब्रेशन और सत्यापन",
   "calibrate.intro_html": "मॉडल स्थिरांक कैलिब्रेट करो और <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID) से वास्तविक अवलोकनों के विरुद्ध सिमुलेशन आउटपुट सत्यापित करो।",
   "calibrate.section_title": "OWID से स्थिरांक कैलिब्रेट करो",

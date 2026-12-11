@@ -114,6 +114,8 @@ export type World3SimulationConstants = {
   fioac2: number;
   iopcd: number;
   iet: number;
+  fcaortm: number;
+  llmytm: number;
   fcest: number;
   hsid: number;
   ieat: number;
@@ -269,7 +271,10 @@ export const WORLD3_STATE_STOCK_EQUATIONS = [
     key: "nr",
     initialConstant: "nri",
     inputs: ["nrur"],
-    next: ({ k, dt, buffers }) => buffers.nr[k - 1]! - dt * buffers.nrur[k - 1]!,
+    // Floored at zero: with Euler integration a single step of dt * NRUR can
+    // exceed the remaining stock when depletion is fast, which would otherwise
+    // leave NR (and NRFR) permanently negative.
+    next: ({ k, dt, buffers }) => Math.max(0, buffers.nr[k - 1]! - dt * buffers.nrur[k - 1]!),
   }),
 ] as const satisfies readonly World3StateStockEquation[];
 
@@ -290,9 +295,12 @@ export const WORLD3_RESOURCE_DERIVED_EQUATIONS = [
   }),
   defineDerivedEquation({
     key: "fcaor",
-    inputs: ["nrfr"],
-    compute: ({ k, t, buffers, lookups, policyYear }) =>
-      clip(lookups.FCAOR2(buffers.nrfr[k]!), lookups.FCAOR1(buffers.nrfr[k]!), t, policyYear),
+    inputs: ["nrfr", "fcaortm"],
+    // Switches at its own time (FCAORTM), not PYEAR. In the DGFW standard run
+    // FCAOR2T == FCAOR1T; World3-03 keeps distinct tables with FCAORTM = 4000.
+    // Either way the standard run never uses the "resource technology" table.
+    compute: ({ k, t, buffers, constants, lookups }) =>
+      clip(lookups.FCAOR2(buffers.nrfr[k]!), lookups.FCAOR1(buffers.nrfr[k]!), t, constants.fcaortm),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -664,13 +672,14 @@ export const WORLD3_CROSS_SECTOR_EQUATIONS = [
   }),
   defineDerivedEquation({
     key: "llmy",
-    inputs: ["ly", "ilf"],
-    compute: ({ k, t, buffers, constants, lookups, policyYear }) =>
+    inputs: ["ly", "ilf", "llmytm"],
+    // Switches at its own time (LLMYTM, default 4000 as in World3-03), not PYEAR.
+    compute: ({ k, t, buffers, constants, lookups }) =>
       clip(
         lookups.LLMY2(buffers.ly[k]! / constants.ilf),
         lookups.LLMY1(buffers.ly[k]! / constants.ilf),
         t,
-        policyYear,
+        constants.llmytm,
       ),
   }),
   defineDerivedEquation({

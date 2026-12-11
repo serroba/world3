@@ -64,7 +64,7 @@ describe("World3 stock equation DSL", () => {
       expect.objectContaining({
         kind: "derived-equation",
         key: "fcaor",
-        inputs: ["nrfr"],
+        inputs: ["nrfr", "fcaortm"],
       }),
     ]);
   });

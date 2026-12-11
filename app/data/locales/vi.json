@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "So sánh với kịch bản chuẩn",
   "advanced.reset": "Đặt lại",
   "advanced.slider_aria": "Thanh trượt {name}",
+  "advanced.control_hint.pyear": "Năm chuyển đổi cho mọi hằng số chính sách theo cặp \"1/2\" (vd. nruf1 → nruf2). Các hằng số không có cặp áp dụng từ năm 1900. Để giữ nguyên kịch bản chuẩn đến một năm nhất định, hãy dùng năm can thiệp.",
+  "advanced.control_hint.diverge_year": "Tùy chọn. Khi được đặt, mọi chỉnh sửa của bạn chỉ có hiệu lực sau năm này, nên lịch sử đến năm đó khớp chính xác với kịch bản chuẩn. Để 1900 để áp dụng chỉnh sửa từ đầu.",
   "calibrate.title": "Hiệu chuẩn & xác thực",
   "calibrate.intro_html": "Hiệu chuẩn hằng số mô hình và xác thực đầu ra mô phỏng với quan sát thực tế từ <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID).",
   "calibrate.section_title": "Hiệu chuẩn hằng số từ OWID",

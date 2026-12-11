@@ -291,4 +291,101 @@ describe("World3 coupled simulation", () => {
       }
     }
   });
+
+  test("standard run does not depend on the policy year (issue #226)", () => {
+    // Every policy-switched pair is equal in the standard run, and the FCAOR/LLMY
+    // technology tables switch at their own times (fcaortm/llmytm = 4000), so
+    // moving pyear must not alter any output series.
+    const run = (pyear: number) =>
+      simulateWorld3({
+        yearMin: 1900,
+        yearMax: 2300,
+        dt: 0.5,
+        pyear,
+        constants: { ...ModelData.constantDefaults },
+        rawTables: tables,
+      });
+    const reference = run(1975);
+    for (const pyear of [1900, 2026, 2200]) {
+      const other = run(pyear);
+      for (const [name, series] of Object.entries(reference.series)) {
+        expect(other.series[name as World3VariableKey]!.values, `${name} @ pyear=${pyear}`).toEqual(series.values);
+      }
+    }
+  });
+
+  test("divergeYear leaves every output series identical through the intervention year (issue #226)", () => {
+    const divergeYear = 2026;
+    const intervention = {
+      ...ModelData.constantDefaults,
+      nruf2: 0.05,
+      ppgf2: 0.05,
+      lyf2: 2,
+      alic2: 28,
+      iopcd: 300,
+      iet: divergeYear,
+      fcest: divergeYear,
+      pet: divergeYear,
+      zpgt: divergeYear,
+    };
+    const standard = simulateWorld3({
+      yearMin: 1900,
+      yearMax: 2300,
+      dt: 0.5,
+      constants: { ...ModelData.constantDefaults },
+      rawTables: tables,
+    });
+    const diverged = simulateWorld3({
+      yearMin: 1900,
+      yearMax: 2300,
+      dt: 0.5,
+      constants: intervention,
+      baseConstants: { ...ModelData.constantDefaults },
+      divergeYear,
+      rawTables: tables,
+    });
+
+    // Stocks at t are integrated from step t - dt, so the first value that can
+    // differ is the one after the first step that used the new constants.
+    const lastShared = diverged.time.findIndex((t) => t > divergeYear);
+    let compared = 0;
+    for (const [name, series] of Object.entries(standard.series)) {
+      const values = diverged.series[name as World3VariableKey]!.values;
+      expect(values.slice(0, lastShared), name).toEqual(series.values.slice(0, lastShared));
+      compared += 1;
+    }
+    expect(compared).toBeGreaterThan(50);
+    expect(diverged.series.nrfr!.values.at(-1)).not.toBeCloseTo(standard.series.nrfr!.values.at(-1)!, 3);
+  });
+
+  test("nonrenewable resources never go negative under fast depletion", () => {
+    // Reproduction found while investigating issue #227: with the resource
+    // technology table active (FCAOR2 keeps extraction cheap until ~10% of the
+    // stock remains), one Euler step of dt * NRUR overshoots the remaining stock.
+    const r = simulateWorld3({
+      yearMin: 1900,
+      yearMax: 2300,
+      dt: 0.5,
+      pyear: 2002,
+      constants: {
+        ...ModelData.constantDefaults,
+        nruf1: 0.878,
+        nruf2: 2.35,
+        icor1: 13.6,
+        icor2: 0.685,
+        alic1: 17.8,
+        alic2: 7.46,
+        lyf2: 1.59,
+        ppgf2: 1.71,
+        nri: 851000000000,
+        fcaortm: 2002,
+        llmytm: 2002,
+      },
+      rawTables: tables,
+    });
+    const nr = r.series.nr!.values;
+    expect(Math.min(...nr)).toBeGreaterThanOrEqual(0);
+    expect(Math.min(...r.series.nrfr!.values)).toBeGreaterThanOrEqual(0);
+    expect(nr.at(-1)).toBe(0);
+  });
 });

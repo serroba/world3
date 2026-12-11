@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "Mit Standardlauf vergleichen",
   "advanced.reset": "Zurücksetzen",
   "advanced.slider_aria": "Schieberegler für {name}",
+  "advanced.control_hint.pyear": "Umschaltjahr für alle gepaarten „1/2“-Politikkonstanten (z. B. nruf1 → nruf2). Konstanten ohne Paar gelten ab 1900. Um den Standardlauf bis zu einem Jahr unverändert zu lassen, verwende stattdessen das Interventionsjahr.",
+  "advanced.control_hint.diverge_year": "Optional. Wenn gesetzt, wirken alle Änderungen erst nach diesem Jahr, sodass der Verlauf bis dahin exakt dem Standardlauf entspricht. Auf 1900 lassen, um Änderungen von Anfang an anzuwenden.",
   "calibrate.title": "Kalibrieren und validieren",
   "calibrate.intro_html": "Kalibriere Modellkonstanten und validiere die Simulationsausgabe anhand realer Beobachtungen von <a href='https://ourworldindata.org' target='_blank' rel='noopener'>Our World in Data</a> (OWID).",
   "calibrate.section_title": "Konstanten aus OWID kalibrieren",

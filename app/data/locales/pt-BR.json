@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "Comparar com o cenário padrão",
   "advanced.reset": "Redefinir",
   "advanced.slider_aria": "Controle deslizante de {name}",
+  "advanced.control_hint.pyear": "Ano de troca para cada constante de política em par \"1/2\" (ex.: nruf1 → nruf2). Constantes sem par valem desde 1900. Para manter a execução padrão inalterada até um ano, use o ano de intervenção.",
+  "advanced.control_hint.diverge_year": "Opcional. Quando definido, suas alterações só valem após este ano, então a história até ele coincide exatamente com a execução padrão. Deixe em 1900 para aplicar as alterações desde o início.",
   "calibrate.title": "Calibrar e validar",
   "calibrate.intro_html": "Calibre constantes do modelo e valide a saída da simulação contra observações do mundo real de <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID).",
   "calibrate.section_title": "Calibrar constantes a partir do OWID",

@@ -44,7 +44,7 @@ function createConstants(): World3SimulationConstants {
     alic1: 14, alic2: 15, icor1: 3, icor2: 4, alsc1: 20, alsc2: 21, scor1: 1, scor2: 2,
     lfpf: 0.75, palt: 1000, alai1: 2, alai2: 3, ppol70: 25, fipm: 0.1, amti: 1,
     ppgf1: 1, ppgf2: 2, ppgf21: 3, pptd1: 20, pptd2: 30, ahl70: 1.5, nruf1: 0.5, nruf2: 0.25,
-    fioac1: 0.43, fioac2: 0.5, iopcd: 100, iet: 4000, fcest: 4000,
+    fioac1: 0.43, fioac2: 0.5, iopcd: 100, iet: 4000, fcest: 4000, fcaortm: 1975, llmytm: 1975,
     hsid: 20, ieat: 3, lpd: 20, sad: 20, lufdt: 2, fspd: 2, dcfsn: 4, zpgt: 4000, mtfn: 12,
     rlt: 30, pet: 4000, len: 28, lfh: 1, pl: 0, sfpc: 230, sd: 0.07, ilf: 600, alln: 6000,
     frpm: 0.02, imef: 0.1, imti: 10, io70: 790000000000, lyf1: 1, lyf2: 1, uildt: 10,
@@ -167,6 +167,22 @@ describe("world3 simulation sector helpers", () => {
 
     buffers.nr[1] = 60;
     computeResourceStep(1, 1980, buffers, constants, lookups, 1975);
+    expect(buffers.fcaor[1]).toBeCloseTo(1.5);
+  });
+
+  test("FCAOR switches at its own time (fcaortm), independent of the policy year", () => {
+    const buffers = createBuffers();
+    const lookups = createLookups();
+    buffers.nr[0] = 60;
+    buffers.nr[1] = 60;
+    const neverSwitch = { ...createConstants(), fcaortm: 4000 };
+
+    // Policy year has passed, but FCAOR stays on table 1 because fcaortm has not.
+    computeResourceStep(0, 1980, buffers, neverSwitch, lookups, 1975);
+    expect(buffers.fcaor[0]).toBeCloseTo(0.5);
+
+    // fcaortm has passed, but the policy year has not: FCAOR uses table 2.
+    computeResourceStep(1, 1980, buffers, { ...neverSwitch, fcaortm: 1975 }, lookups, 2200);
     expect(buffers.fcaor[1]).toBeCloseTo(1.5);
   });
 

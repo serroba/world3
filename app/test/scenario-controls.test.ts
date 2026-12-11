@@ -16,6 +16,7 @@ describe("scenario controls registry", () => {
       "dt",
       "pyear",
       "iphst",
+      "diverge_year",
     ]);
 
     expect(buildWorld3ScenarioControlDefaults()).toEqual({
@@ -24,6 +25,7 @@ describe("scenario controls registry", () => {
       dt: 0.5,
       pyear: 1975,
       iphst: 1940,
+      diverge_year: 1900,
     });
 
     expect(buildWorld3ScenarioControlMeta()).toEqual({
@@ -32,6 +34,7 @@ describe("scenario controls registry", () => {
       dt: { full_name: "Time step", unit: "years" },
       pyear: { full_name: "Policy implementation year", unit: "year" },
       iphst: { full_name: "Health services impact start year", unit: "year" },
+      diverge_year: { full_name: "Intervention year (standard history kept until)", unit: "year" },
     });
 
     expect(buildWorld3ScenarioControlConstraints()).toEqual({
@@ -40,6 +43,7 @@ describe("scenario controls registry", () => {
       dt: [0.1, 2],
       pyear: [1800, 2300],
       iphst: [1800, 2300],
+      diverge_year: [1900, 2300],
     });
   });
 

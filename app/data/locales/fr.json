@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "Comparer avec le scénario standard",
   "advanced.reset": "Réinitialiser",
   "advanced.slider_aria": "Curseur de {name}",
+  "advanced.control_hint.pyear": "Année de bascule de chaque constante de politique appariée « 1/2 » (ex. nruf1 → nruf2). Les constantes sans paire s'appliquent dès 1900. Pour conserver la simulation standard inchangée jusqu'à une année, utilisez plutôt l'année d'intervention.",
+  "advanced.control_hint.diverge_year": "Facultatif. Si défini, vos modifications ne prennent effet qu'après cette année : l'historique jusqu'à celle-ci correspond exactement à la simulation standard. Laissez 1900 pour appliquer les modifications dès le début.",
   "calibrate.title": "Calibrer et valider",
   "calibrate.intro_html": "Calibre les constantes du modèle et valide la sortie de la simulation par rapport aux observations du monde réel provenant de <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID).",
   "calibrate.section_title": "Calibrer les constantes à partir d'OWID",

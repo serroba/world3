@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "Confronta con lo scenario standard",
   "advanced.reset": "Ripristina",
   "advanced.slider_aria": "Cursore di {name}",
+  "advanced.control_hint.pyear": "Anno di passaggio per ogni costante di politica accoppiata \"1/2\" (es. nruf1 → nruf2). Le costanti senza coppia si applicano dal 1900. Per mantenere invariata la simulazione standard fino a un anno, usa invece l'anno di intervento.",
+  "advanced.control_hint.diverge_year": "Facoltativo. Se impostato, le modifiche hanno effetto solo dopo quest'anno, quindi la storia fino ad allora coincide esattamente con la simulazione standard. Lascia 1900 per applicare le modifiche dall'inizio.",
   "calibrate.title": "Calibra e valida",
   "calibrate.intro_html": "Calibra le costanti del modello e valida l'output della simulazione rispetto alle osservazioni reali di <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID).",
   "calibrate.section_title": "Calibra costanti da OWID",

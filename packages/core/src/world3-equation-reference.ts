@@ -100,9 +100,9 @@ export const WORLD3_EQUATION_REFERENCE: Readonly<Record<World3VariableKey, Equat
     description: "Fraction of initial nonrenewable resources remaining",
   },
   fcaor: {
-    dynamo: "FCAOR.K = TABHL(FCAOR1/FCAOR2, NRFR.K, ...)",
+    dynamo: "FCAOR.K = CLIP(FCAOR2.K, FCAOR1.K, TIME.K, FCAORTM)",
     source: "DGFW Ch. 6",
-    description: "Fraction of capital allocated to obtaining resources, policy-switched",
+    description: "Fraction of capital allocated to obtaining resources; switches to the resource-technology table at FCAORTM (default 4000, i.e. never, as in World3-03)",
   },
   nrur: {
     dynamo: "NRUR.KL = POP.K * PCRUM.K * NRUF",
@@ -365,9 +365,9 @@ export const WORLD3_EQUATION_REFERENCE: Readonly<Record<World3VariableKey, Equat
     description: "Land yield per hectare, product of fertility, technology, and pollution factors",
   },
   llmy: {
-    dynamo: "LLMY.K = LY.K / ILF",
+    dynamo: "LLMY.K = CLIP(LLMY2.K, LLMY1.K, TIME.K, LLMYTM)",
     source: "DGFW Ch. 4",
-    description: "Land life multiplier from yield, ratio of actual to inherent fertility",
+    description: "Land life multiplier from yield (lookup on LY/ILF); switches to the land-life technology table at LLMYTM (default 4000, i.e. never, as in World3-03)",
   },
   lfd: {
     dynamo: "LFD.KL = LFERT.K * LFDR(LLMY.K)",

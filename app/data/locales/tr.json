@@ -143,6 +143,8 @@
   "advanced.compare_with_standard": "Standart senaryoyla karşılaştır",
   "advanced.reset": "Sıfırla",
   "advanced.slider_aria": "{name} kaydırıcı",
+  "advanced.control_hint.pyear": "Her eşli \"1/2\" politika sabiti için geçiş yılı (ör. nruf1 → nruf2). Eşi olmayan sabitler 1900'den itibaren geçerlidir. Standart çalıştırmayı belirli bir yıla kadar değiştirmeden tutmak için müdahale yılını kullanın.",
+  "advanced.control_hint.diverge_year": "İsteğe bağlı. Ayarlandığında tüm düzenlemeleriniz yalnızca bu yıldan sonra etkili olur; böylece o yıla kadarki geçmiş standart çalıştırmayla birebir aynı kalır. Düzenlemeleri baştan uygulamak için 1900'de bırakın.",
   "calibrate.title": "Kalibre et ve doğrula",
   "calibrate.intro_html": "Model sabitlerini kalibre et ve simülasyon çıktısını <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID) gerçek dünya gözlemlerine karşı doğrula.",
   "calibrate.section_title": "OWID'den sabitleri kalibre et",
