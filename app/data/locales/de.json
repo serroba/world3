@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Was wäre, wenn Technologie die Verschmutzung halbiert und die Ressourceneffizienz verdoppelt?",
   "preset.population-stability.name": "Bevölkerungsstabilität",
   "preset.population-stability.description": "Was wäre, wenn die gewünschte Familiengröße sinkt und sich die Bevölkerung früher stabilisiert?",
+  "preset.bau-technology.name": "Business as usual + Technologie",
+  "preset.bau-technology.description": "Business as usual, dazu ab 1975 günstigere Rohstoffgewinnung und langlebigere Ackerflächen (die Technologiekurven des Modells).",
   "preset.standard-run.name": "Standardlauf",
   "preset.standard-run.description": "Weiter so — alle World3-Standardwerte ohne politische Änderungen.",
   "variable.aiph": "Landwirtschaftliche Inputs pro Hektar",

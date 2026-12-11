@@ -75,6 +75,33 @@ describe("standard run characterization", () => {
   });
 });
 
+describe("bau-technology preset", () => {
+  const preset = ModelData.presets.find((p) => p.name === "bau-technology")!;
+  const bauTech = simulateWorld3({
+    yearMin: 1900,
+    yearMax: 2100,
+    dt: 0.5,
+    constants: { ...ModelData.constantDefaults, ...preset.constants },
+    rawTables: tables,
+  });
+
+  test("only switches on the technology tables", () => {
+    expect(preset.constants).toEqual({ fcaortm: 1975, llmytm: 1975 });
+  });
+
+  test("matches the standard run until the tables switch, then reproduces the pre-#226 default", () => {
+    const pop = bauTech.series.pop!.values;
+    const firstDiff = pop.findIndex((v, i) => v !== series("pop")[i]);
+    expect(bauTech.time[firstDiff]).toBe(1976.5);
+
+    const values = bauTech.series.pop!.values;
+    const peakIndex = values.indexOf(Math.max(...values));
+    expect(bauTech.time[peakIndex]).toBe(2034.5);
+    expectWithin(values[peakIndex]!, 8.231e9);
+    expectWithin(bauTech.series.nrfr!.values.at(-1)!, 0.003787);
+  });
+});
+
 describe("standard run fidelity", () => {
   const lookups = createLookupLibrary(tables);
   const evaluate = (name: string, x: number) => lookups.get(name)!.evaluate(x);

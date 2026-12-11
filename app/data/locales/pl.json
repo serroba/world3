@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Co jeśli technologia zmniejszy zanieczyszczenia o połowę i podwoi efektywność zasobów?",
   "preset.population-stability.name": "Stabilność ludnościowa",
   "preset.population-stability.description": "Co jeśli pożądana wielkość rodziny spadnie i ludność ustabilizuje się wcześniej?",
+  "preset.bau-technology.name": "Scenariusz bazowy + technologia",
+  "preset.bau-technology.description": "Scenariusz bazowy oraz tańsze wydobycie surowców i trwalsze grunty rolne od 1975 r. (krzywe technologiczne modelu).",
   "preset.standard-run.name": "Scenariusz standardowy",
   "preset.standard-run.description": "Bez zmian — wszystkie domyślne wartości World3 bez zmian politycznych.",
   "variable.aiph": "Nakłady rolnicze na hektar",

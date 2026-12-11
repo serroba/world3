@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "如果技術将污染減半并使資源效率翻倍會怎樣？",
   "preset.population-stability.name": "人口穩定",
   "preset.population-stability.description": "如果期望家庭規模下降且人口提前穩定會怎樣？",
+  "preset.bau-technology.name": "照常發展＋技術",
+  "preset.bau-technology.description": "照常發展，並自 1975 年起資源開採成本更低、耕地更耐用（模型的技術曲線）。",
   "preset.standard-run.name": "標準情境",
   "preset.standard-run.description": "一切照舊——World3全部預設值，無政策變化。",
   "variable.aiph": "每公頃農業投入",

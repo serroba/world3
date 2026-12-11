@@ -219,6 +219,8 @@
   "preset.optimistic-technology.description": "Mi lenne, ha a technológia felezné a szennyezést és megduplázná az erőforrás-hatékonyságot?",
   "preset.population-stability.name": "Népesség-stabilitás",
   "preset.population-stability.description": "Mi lenne, ha a kívánt családméret csökkenne és a népesség korábban stabilizálódna?",
+  "preset.bau-technology.name": "Változatlan pálya + technológia",
+  "preset.bau-technology.description": "Változatlan pálya, 1975-től olcsóbb nyersanyag-kitermeléssel és tartósabb termőfölddel (a modell technológiai görbéi).",
   "preset.standard-run.name": "Standard futtatás",
   "preset.standard-run.description": "Szokásos üzletmenet — minden World3 alapértelmezés politikai változtatások nélkül.",
   "variable.aiph": "Mezőgazdasági input hektáronként",

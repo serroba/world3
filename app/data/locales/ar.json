@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "ماذا لو خفضت التكنولوجيا التلوث إلى النصف وضاعفت كفاءة الموارد؟",
   "preset.population-stability.name": "استقرار السكان",
   "preset.population-stability.description": "ماذا لو انخفض الحجم المرغوب للأسرة واستقر السكان مبكراً؟",
+  "preset.bau-technology.name": "الوضع المعتاد + التقنية",
+  "preset.bau-technology.description": "الوضع المعتاد، مع استخراج أرخص للموارد وأراضٍ زراعية أطول عمرًا منذ 1975 (منحنيات التقنية في النموذج).",
   "preset.standard-run.name": "التشغيل القياسي",
   "preset.standard-run.description": "المسار المعتاد — كل افتراضات World3 الافتراضية من دون تغييرات سياسية.",
   "variable.aiph": "المدخلات الزراعية لكل هكتار",

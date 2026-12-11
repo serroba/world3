@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Wat als technologie de vervuiling halveert en de hulpbronefficiëntie verdubbelt?",
   "preset.population-stability.name": "Bevolkingsstabiliteit",
   "preset.population-stability.description": "Wat als de gewenste gezinsgrootte daalt en de bevolking eerder stabiliseert?",
+  "preset.bau-technology.name": "Ongewijzigd beleid + technologie",
+  "preset.bau-technology.description": "Ongewijzigd beleid, plus goedkopere grondstofwinning en langer meegaande landbouwgrond vanaf 1975 (de technologiecurves van het model).",
   "preset.standard-run.name": "Standaardscenario",
   "preset.standard-run.description": "Business as usual — alle World3-standaardwaarden zonder beleidswijzigingen.",
   "variable.aiph": "Landbouwinputs per hectare",

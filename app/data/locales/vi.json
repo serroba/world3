@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Nếu công nghệ giảm ô nhiễm một nửa và tăng gấp đôi hiệu quả tài nguyên thì sao?",
   "preset.population-stability.name": "Ổn định dân số",
   "preset.population-stability.description": "Nếu quy mô gia đình mong muốn giảm và dân số ổn định sớm hơn thì sao?",
+  "preset.bau-technology.name": "Kịch bản thông thường + công nghệ",
+  "preset.bau-technology.description": "Kịch bản thông thường, cộng thêm khai thác tài nguyên rẻ hơn và đất nông nghiệp bền hơn từ năm 1975 (các đường cong công nghệ của mô hình).",
   "preset.standard-run.name": "Kịch bản chuẩn",
   "preset.standard-run.description": "Như hiện tại — tất cả mặc định World3 không thay đổi chính sách.",
   "variable.aiph": "Đầu vào nông nghiệp trên hecta",

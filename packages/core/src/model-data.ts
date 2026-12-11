@@ -273,6 +273,17 @@ export const ModelData: ModelDataPayload = {
       },
     },
     {
+      name: "bau-technology",
+      description:
+        "Business as usual, plus the model's resource-extraction and land-life technology curves from 1975.",
+      constants: {
+        // Same as the standard run except that the FCAOR2 / LLMY2 technology
+        // tables switch on at 1975 (the pre-#226 default behaviour).
+        fcaortm: 1975,
+        llmytm: 1975,
+      },
+    },
+    {
       name: "standard-run",
       description: "Business as usual — all World3 defaults with no policy changes.",
       constants: {},

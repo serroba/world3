@@ -82,9 +82,10 @@ describe("Worker API: /api/simulate", () => {
     expect(result.time.length).toBeGreaterThan(defaultResult.time.length);
   });
 
-  test("all five presets produce valid results", async () => {
+  test("all listed presets produce valid results", async () => {
     const presetNames = [
       "standard-run",
+      "bau-technology",
       "doubled-resources",
       "optimistic-technology",
       "population-stability",
@@ -336,10 +337,11 @@ describe("injectRouteMeta", () => {
 
 describe("Worker API: /api/presets", () => {
   test("ModelData exposes expected preset list", () => {
-    expect(ModelData.presets.length).toBe(7);
+    expect(ModelData.presets.length).toBe(8);
     const names = ModelData.presets.map((p) => p.name);
     expect(names).toContain("standard-run");
     expect(names).toContain("comprehensive-policy");
+    expect(names).toContain("bau-technology");
   });
 
   test("ModelData exposes constant defaults and metadata", () => {
@@ -368,6 +370,6 @@ describe("Worker API: /api/presets", () => {
     };
     const json = JSON.stringify(response);
     const parsed = JSON.parse(json);
-    expect(parsed.presets.length).toBe(7);
+    expect(parsed.presets.length).toBe(8);
   });
 });

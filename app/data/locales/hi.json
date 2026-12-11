@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "अगर तकनीक प्रदूषण आधा कर दे और संसाधन दक्षता दोगुनी कर दे तो?",
   "preset.population-stability.name": "जनसंख्या स्थिरता",
   "preset.population-stability.description": "अगर वांछित परिवार आकार घटे और जनसंख्या जल्दी स्थिर हो जाए तो?",
+  "preset.bau-technology.name": "सामान्य स्थिति + प्रौद्योगिकी",
+  "preset.bau-technology.description": "सामान्य स्थिति, साथ में 1975 से सस्ता संसाधन निष्कर्षण और अधिक टिकाऊ कृषि भूमि (मॉडल के प्रौद्योगिकी वक्र)।",
   "preset.standard-run.name": "मानक परिदृश्य",
   "preset.standard-run.description": "यथास्थिति — World3 के सभी डिफ़ॉल्ट मान, कोई नीति परिवर्तन नहीं।",
   "variable.aiph": "प्रति हेक्टेयर कृषि निवेश",

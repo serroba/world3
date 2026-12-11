@@ -231,6 +231,8 @@
   "preset.population-stability.description": "اگر اندازه خانواده مطلوب کاهش یابد و جمعیت زودتر تثبیت شود چه می‌شود؟",
   "preset.recalibration-2023.name": "بازکالیبراسیون ۲۰۲۳",
   "preset.recalibration-2023.description": "بازکالیبراسیون نبل و همکاران ۲۰۲۳ — ثابت‌ها با داده‌های تجربی ۱۹۷۰–۲۰۲۰ تنظیم شده.",
+  "preset.bau-technology.name": "روند عادی + فناوری",
+  "preset.bau-technology.description": "روند عادی، به‌همراه استخراج ارزان‌تر منابع و زمین‌های کشاورزی بادوام‌تر از سال 1975 (منحنی‌های فناوری مدل).",
   "preset.standard-run.name": "اجرای استاندارد",
   "preset.standard-run.description": "وضعیت عادی — تمام پیش‌فرض‌های World3 بدون تغییر سیاست.",
   "variable.aiph": "Agricultural inputs per hectare",

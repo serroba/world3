@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Et si la technologie réduisait la pollution de moitié et doublait l'efficacité des ressources ?",
   "preset.population-stability.name": "Stabilité démographique",
   "preset.population-stability.description": "Et si la taille de famille souhaitée diminuait et la population se stabilisait plus tôt ?",
+  "preset.bau-technology.name": "Statu quo + technologie",
+  "preset.bau-technology.description": "Statu quo, avec une extraction des ressources moins coûteuse et des terres agricoles plus durables à partir de 1975 (les courbes technologiques du modèle).",
   "preset.standard-run.name": "Scénario standard",
   "preset.standard-run.description": "Tendance actuelle — tous les paramètres World3 par défaut sans changement de politique.",
   "variable.aiph": "Intrants agricoles par hectare",

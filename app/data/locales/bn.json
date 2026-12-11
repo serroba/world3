@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "প্রযুক্তি দূষণ অর্ধেক করে ও সম্পদ দক্ষতা দ্বিগুণ করলে কী হতো?",
   "preset.population-stability.name": "জনসংখ্যা স্থিতিশীলতা",
   "preset.population-stability.description": "কাঙ্ক্ষিত পরিবারের আকার কমলে ও জনসংখ্যা আগে স্থিতিশীল হলে কী হতো?",
+  "preset.bau-technology.name": "স্বাভাবিক ধারা + প্রযুক্তি",
+  "preset.bau-technology.description": "স্বাভাবিক ধারা, সঙ্গে 1975 থেকে সস্তা সম্পদ আহরণ ও বেশি টেকসই কৃষিজমি (মডেলের প্রযুক্তি বক্ররেখা)।",
   "preset.standard-run.name": "মানক পরিস্থিতি",
   "preset.standard-run.description": "চলমান ধারা — World3-এর সব ডিফল্ট মান, নীতি পরিবর্তন নেই।",
   "variable.aiph": "হেক্টর প্রতি কৃষি উপকরণ",

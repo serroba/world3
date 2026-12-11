@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "¿Qué ocurriría si la tecnología redujera a la mitad la contaminación y duplicara la eficiencia de los recursos?",
   "preset.population-stability.name": "Estabilidad poblacional",
   "preset.population-stability.description": "¿Qué ocurriría si el tamaño deseado de la familia disminuyera y la población se estabilizara antes?",
+  "preset.bau-technology.name": "Tendencia actual + tecnología",
+  "preset.bau-technology.description": "Tendencia actual, más extracción de recursos más barata y tierras de cultivo más duraderas desde 1975 (las curvas tecnológicas del modelo).",
   "preset.standard-run.name": "Ejecución estándar",
   "preset.standard-run.description": "Tendencia actual: todos los valores por defecto de World3 sin cambios de política.",
   "variable.aiph": "Insumos agrícolas por hectárea",

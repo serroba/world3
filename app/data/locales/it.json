@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "E se la tecnologia dimezzasse l'inquinamento e raddoppiasse l'efficienza delle risorse?",
   "preset.population-stability.name": "Stabilità demografica",
   "preset.population-stability.description": "E se la dimensione familiare desiderata diminuisse e la popolazione si stabilizzasse prima?",
+  "preset.bau-technology.name": "Business as usual + tecnologia",
+  "preset.bau-technology.description": "Business as usual, con estrazione delle risorse più economica e terreni agricoli più duraturi dal 1975 (le curve tecnologiche del modello).",
   "preset.standard-run.name": "Scenario standard",
   "preset.standard-run.description": "Tutto come prima — tutti i valori predefiniti di World3 senza cambiamenti di politica.",
   "variable.aiph": "Input agricoli per ettaro",

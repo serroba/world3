@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "E se a tecnologia reduzisse a poluição a metade e duplicasse a eficiência dos recursos?",
   "preset.population-stability.name": "Estabilidade populacional",
   "preset.population-stability.description": "E se o tamanho desejado da família diminuísse e a população se estabilizasse mais cedo?",
+  "preset.bau-technology.name": "Cenário atual + tecnologia",
+  "preset.bau-technology.description": "Cenário atual, com extração de recursos mais barata e terras agrícolas mais duradouras a partir de 1975 (as curvas tecnológicas do modelo).",
   "preset.standard-run.name": "Cenário padrão",
   "preset.standard-run.description": "Tudo como está — todos os valores predefinidos do World3 sem alterações de política.",
   "variable.aiph": "Factores de produção agrícola por hectare",

@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Bagaimana jika teknologi memangkas polusi separuh dan menggandakan efisiensi sumber daya?",
   "preset.population-stability.name": "Stabilitas populasi",
   "preset.population-stability.description": "Bagaimana jika ukuran keluarga yang diinginkan turun dan populasi stabil lebih awal?",
+  "preset.bau-technology.name": "Skenario dasar + teknologi",
+  "preset.bau-technology.description": "Skenario dasar, ditambah ekstraksi sumber daya yang lebih murah dan lahan pertanian yang lebih tahan lama sejak 1975 (kurva teknologi model).",
   "preset.standard-run.name": "Skenario standar",
   "preset.standard-run.description": "Bisnis seperti biasa — semua default World3 tanpa perubahan kebijakan.",
   "variable.aiph": "Input pertanian per hektar",

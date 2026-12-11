@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "ถ้าเทคโนโลยีลดมลพิษครึ่งหนึ่งและเพิ่มประสิทธิภาพทรัพยากรเป็นสองเท่าล่ะ?",
   "preset.population-stability.name": "เสถียรภาพประชากร",
   "preset.population-stability.description": "ถ้าขนาดครอบครัวที่ต้องการลดลงและประชากรมีเสถียรภาพเร็วขึ้นล่ะ?",
+  "preset.bau-technology.name": "สถานการณ์ปกติ + เทคโนโลยี",
+  "preset.bau-technology.description": "สถานการณ์ปกติ บวกการสกัดทรัพยากรที่ถูกลงและพื้นที่เกษตรที่ใช้ได้นานขึ้นตั้งแต่ปี 1975 (เส้นโค้งเทคโนโลยีของแบบจำลอง)",
   "preset.standard-run.name": "สถานการณ์มาตรฐาน",
   "preset.standard-run.description": "ตามปกติ — ค่าเริ่มต้นทั้งหมดของ World3 โดยไม่มีการเปลี่ยนแปลงนโยบาย",
   "variable.aiph": "ปัจจัยการผลิตเกษตรต่อเฮกตาร์",

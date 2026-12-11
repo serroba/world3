@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "技術が汚染を半減させ、資源効率を2倍にしたら？",
   "preset.population-stability.name": "人口安定化",
   "preset.population-stability.description": "希望する家族規模が減少し、人口が早期に安定化したら？",
+  "preset.bau-technology.name": "現状維持＋技術",
+  "preset.bau-technology.description": "現状維持に加え、1975年から資源採掘が安くなり農地が長持ちする（モデルの技術曲線）。",
   "preset.standard-run.name": "標準シナリオ",
   "preset.standard-run.description": "現状維持 — World3の全デフォルト値、政策変更なし。",
   "variable.aiph": "ヘクタール当たり農業投入",

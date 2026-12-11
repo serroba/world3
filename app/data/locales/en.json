@@ -235,6 +235,8 @@
   "preset.recalibration-2023.description": "Nebel et al. 2023 recalibration — constants fitted to 1970–2020 empirical data.",
   "preset.ai-scaling.name": "AI scaling",
   "preset.ai-scaling.description": "Models AI data-center CO₂ and e-waste as extra persistent pollution (Guliyeva et al. 2025, arXiv:2510.07634). Limitation: AI productivity gains are not modelled. Compare against Standard run to see the effect.",
+  "preset.bau-technology.name": "Business as usual + technology",
+  "preset.bau-technology.description": "Business as usual, plus cheaper resource extraction and longer-lasting farmland from 1975 (the model's technology curves).",
   "preset.standard-run.name": "Standard run",
   "preset.standard-run.description": "Business as usual — all World3 defaults with no policy changes.",
   "variable.aiph": "Agricultural inputs per hectare",

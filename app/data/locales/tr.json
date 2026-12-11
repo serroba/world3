@@ -217,6 +217,8 @@
   "preset.optimistic-technology.description": "Teknoloji kirliliği yarıya indirip kaynak verimliliğini ikiye katlasaydı ne olurdu?",
   "preset.population-stability.name": "Nüfus istikrarı",
   "preset.population-stability.description": "İstenen aile büyüklüğü düşse ve nüfus daha erken stabilize olsaydı ne olurdu?",
+  "preset.bau-technology.name": "Olağan gidişat + teknoloji",
+  "preset.bau-technology.description": "Olağan gidişat; 1975'ten itibaren daha ucuz kaynak çıkarımı ve daha uzun ömürlü tarım arazileriyle (modelin teknoloji eğrileri).",
   "preset.standard-run.name": "Standart senaryo",
   "preset.standard-run.description": "Mevcut gidişat — tüm World3 varsayılan değerleri, politika değişikliği yok.",
   "variable.aiph": "Hektar başına tarımsal girdi",
