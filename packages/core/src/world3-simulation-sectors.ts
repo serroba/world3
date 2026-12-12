@@ -700,11 +700,14 @@ export const WORLD3_CROSS_SECTOR_EQUATIONS = [
 export const WORLD3_CROSS_SECTOR_RESOURCE_EQUATIONS = [
   defineDerivedEquation({
     key: "nrur",
-    inputs: ["pop"],
-    compute: (context) =>
-      context.buffers.pop[context.k]! *
-      requireWorld3RuntimeValue(context, "pcrum") *
-      requireWorld3RuntimeValue(context, "nruf"),
+    inputs: ["pop", "nr"],
+    compute: (context) => {
+      const { k, dt, buffers } = context;
+      const demand = buffers.pop[k]! *
+        requireWorld3RuntimeValue(context, "pcrum") *
+        requireWorld3RuntimeValue(context, "nruf");
+      return Math.min(demand, buffers.nr[k]! / dt);
+    },
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -1193,10 +1196,11 @@ export function computeCrossSectorStep(
   constants: World3SimulationConstants,
   lookups: World3SimulationLookups,
   policyYear: number,
+  dt: number,
 ): CrossSectorState {
   const context: World3DerivedEquationContext = {
     k,
-    dt: 0,
+    dt,
     buffers,
     constants,
     t,

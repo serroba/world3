@@ -156,7 +156,7 @@
   "advanced.reset": "Reset",
   "advanced.slider_aria": "{name} slider",
   "advanced.control_hint.pyear": "Switch year for every paired \"1/2\" policy constant (e.g. nruf1 → nruf2). Constants without a pair apply from 1900. To keep the standard run unchanged up to a year, use the intervention year instead.",
-  "advanced.control_hint.diverge_year": "Optional. When set, all your edits take effect only after this year, so history up to it exactly matches the standard run. Leave at 1900 to apply edits from the start.",
+  "advanced.control_hint.diverge_year": "Constant edits take effect after this year. Keep the other simulation controls at their defaults to match the standard run through this year.",
   "calibrate.title": "Calibrate & Validate",
   "calibrate.intro_html": "Calibrate model constants and validate simulation output against real-world observations from <a href=\"https://ourworldindata.org\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (OWID).",
   "calibrate.section_title": "Calibrate constants from OWID",

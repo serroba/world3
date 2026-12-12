@@ -318,7 +318,7 @@ export function simulateWorld3(options: World3SimulationOptions): SimulationResu
     computeAgricultureStep(k, t, buffers, c, lookups, integrators, pyear);
     computePollutionStep(k, t, buffers, c, lookups, integrators, pyear);
     computeResourceStep(k, t, buffers, c, lookups, pyear);
-    const crossSectorState = computeCrossSectorStep(k, t, buffers, c, lookups, pyear);
+    const crossSectorState = computeCrossSectorStep(k, t, buffers, c, lookups, pyear, dt);
     computePopulationFeedbackStep(
       k,
       t,

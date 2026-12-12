@@ -151,7 +151,7 @@
           },
           "pyear": {
             "type": "number",
-            "description": "Policy implementation year — when technology/policy constants switch from *1 to *2 variants",
+            "description": "Global policy switch year for policy-dependent constants. Use diverge_year to apply constant overrides after a baseline period. FCAOR and LLMY technology tables have their own switch years.",
             "default": 1975,
             "minimum": 1800,
             "maximum": 2300
@@ -179,7 +179,7 @@
           },
           "diverge_year": {
             "type": "number",
-            "description": "Run with base_constants until this year, then switch to constants. Enables 'what if we changed course at year X?' scenarios. All model state carries over at the transition.",
+            "description": "Run with base_constants until this year, then switch to constants. Enables 'what if we changed course at year X?' scenarios. All model state carries over at the transition. Top-level controls such as pyear and iphst apply across the entire run.",
             "minimum": 1900,
             "maximum": 2300
           },

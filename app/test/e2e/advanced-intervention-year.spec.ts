@@ -11,7 +11,7 @@ function encodeState(state: object): string {
 
 type Point = { x: number; y: number };
 
-async function popDatasets(page: Page): Promise<{ standard: Point[]; edited: Point[] } | null> {
+async function popDatasets(page: Page): Promise<{ standard: Point[]; edited: Point[]; annotationYears: number[] } | null> {
   return page.evaluate(() => {
     const canvas = document.getElementById("adv-chart-pop") as HTMLCanvasElement | null;
     const chart = canvas ? (globalThis as any).Chart?.getChart(canvas) : null;
@@ -21,6 +21,7 @@ async function popDatasets(page: Page): Promise<{ standard: Point[]; edited: Poi
     return {
       standard: toPoints(chart.data.datasets[0]),
       edited: toPoints(chart.data.datasets[1]),
+      annotationYears: chart.options.plugins.annotationLines.lines.map((line: { year: number }) => line.year),
     };
   });
 }
@@ -57,22 +58,30 @@ test("intervention year keeps standard history until that year, then diverges", 
     .toBe(true);
 
   const input = page.locator("#control-diverge_year");
-  await input.fill("2026");
+  await input.fill("2030");
   await input.dispatchEvent("change");
 
   // The shared scenario state now carries the intervention year.
-  await expect.poll(() => page.url()).toContain("state=");
-  const encoded = new URL(page.url()).searchParams.get("state")!;
+  await expect.poll(() => {
+    const state = new URL(page.url()).searchParams.get("state");
+    return state ? JSON.parse(Buffer.from(state, "base64url").toString("utf8")).controls : null;
+  }).toEqual({ diverge_year: 2030 });
+  const sharedUrl = page.url();
+  const encoded = new URL(sharedUrl).searchParams.get("state")!;
   const decoded = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
-  expect(decoded.controls).toEqual({ diverge_year: 2026 });
+  expect(decoded.controls).toEqual({ diverge_year: 2030 });
   expect(decoded.constants).toEqual({ len: 14 });
+
+  await openSectorView(page, sharedUrl);
+  await expect(page.locator("#control-diverge_year")).toHaveValue("2030");
+  await expect.poll(async () => (await popDatasets(page))?.annotationYears).toContain(2030);
 
   await expect
     .poll(async () => {
       const ds = await popDatasets(page);
       if (!ds) return "no chart";
       const standardByYear = new Map(ds.standard.map((p) => [p.x, p.y]));
-      const before = ds.edited.filter((p) => p.x <= 2026);
+      const before = ds.edited.filter((p) => p.x <= 2030);
       const after = ds.edited.filter((p) => p.x > 2030);
       if (before.length === 0 || after.length === 0) return "no points";
       const historyMatches = before.every((p) => p.y === standardByYear.get(p.x));

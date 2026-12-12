@@ -607,6 +607,7 @@ const AdvancedView = (() => {
     }
 
     const editedLabel = I18n.t("nav.advanced");
+    const annotationOpts = { divergeYear: editedControls.diverge_year };
 
     const isCombined = currentViewMode === VIEW_MODES.combined;
 
@@ -616,16 +617,16 @@ const AdvancedView = (() => {
       if (baseline) {
         const baselineLabel = I18n.labelForPreset("standard-run", "Standard run");
         if (isCombined) {
-          Charts.renderNormalizedCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel);
+          Charts.renderNormalizedCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel, annotationOpts);
         } else {
-          Charts.renderCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel);
+          Charts.renderCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel, annotationOpts);
         }
         return;
       }
       if (isCombined) {
-        Charts.renderNormalized(canvas, result.time, result.series, group.vars);
+        Charts.renderNormalized(canvas, result.time, result.series, group.vars, annotationOpts);
       } else {
-        Charts.renderSingle(canvas, result.time, result.series, group.vars);
+        Charts.renderSingle(canvas, result.time, result.series, group.vars, annotationOpts);
       }
     });
   }

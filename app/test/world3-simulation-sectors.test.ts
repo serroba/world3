@@ -244,6 +244,7 @@ describe("world3 simulation sector helpers", () => {
     const lookups = createLookups();
 
     buffers.pop[0] = 100;
+    buffers.nr[0] = 1e12;
     buffers.ic[0] = 50;
     buffers.sc[0] = 60;
     buffers.cuf[0] = 8;
@@ -266,6 +267,7 @@ describe("world3 simulation sector helpers", () => {
       constants,
       lookups,
       1975,
+      0.5,
     );
 
     expect(buffers.io[0]).toBeCloseTo(50 * (1 - 0.25) * 8 / 3);

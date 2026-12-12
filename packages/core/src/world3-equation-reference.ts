@@ -107,7 +107,7 @@ export const WORLD3_EQUATION_REFERENCE: Readonly<Record<World3VariableKey, Equat
   nrur: {
     dynamo: "NRUR.KL = POP.K * PCRUM.K * NRUF",
     source: "DGFW Ch. 6",
-    description: "Nonrenewable resource usage rate, driven by population and per-capita usage",
+    description: "Realised nonrenewable resource usage rate. The simulator caps demand at the remaining stock divided by the timestep.",
   },
 
   // ── Population Mortality ──────────────────────────────────────

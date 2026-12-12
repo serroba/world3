@@ -358,34 +358,25 @@ describe("World3 coupled simulation", () => {
     expect(diverged.series.nrfr!.values.at(-1)).not.toBeCloseTo(standard.series.nrfr!.values.at(-1)!, 3);
   });
 
-  test("nonrenewable resources never go negative under fast depletion", () => {
-    // Reproduction found while investigating issue #227: with the resource
-    // technology table active (FCAOR2 keeps extraction cheap until ~10% of the
-    // stock remains), one Euler step of dt * NRUR overshoots the remaining stock.
+  test.each([0.25, 0.5, 1])("resource extraction conserves stock under fast depletion (dt=%s)", (dt) => {
+    // High demand exhausts the remaining stock within one integration step.
     const r = simulateWorld3({
       yearMin: 1900,
       yearMax: 2300,
-      dt: 0.5,
-      pyear: 2002,
-      constants: {
-        ...ModelData.constantDefaults,
-        nruf1: 0.878,
-        nruf2: 2.35,
-        icor1: 13.6,
-        icor2: 0.685,
-        alic1: 17.8,
-        alic2: 7.46,
-        lyf2: 1.59,
-        ppgf2: 1.71,
-        nri: 851000000000,
-        fcaortm: 2002,
-        llmytm: 2002,
-      },
+      dt,
+      constants: { ...ModelData.constantDefaults, nruf2: 1000, fcaortm: 1975 },
       rawTables: tables,
     });
     const nr = r.series.nr!.values;
     expect(Math.min(...nr)).toBeGreaterThanOrEqual(0);
     expect(Math.min(...r.series.nrfr!.values)).toBeGreaterThanOrEqual(0);
-    expect(nr.at(-1)).toBe(0);
+    const nrur = r.series.nrur!.values;
+    const depleted = nr.findIndex((stock) => stock === 0);
+    expect(depleted).toBeGreaterThan(0);
+    expect(nrur[depleted - 1]).toBe(nr[depleted - 1]! / dt);
+    expect(nrur.slice(depleted).every((rate) => rate === 0)).toBe(true);
+    for (let i = 0; i < nr.length - 1; i++) {
+      expect(nr[i + 1]).toBeCloseTo(nr[i]! - dt * nrur[i]!, 6);
+    }
   });
 });
