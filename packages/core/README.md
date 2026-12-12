@@ -198,6 +198,7 @@ All model state (stocks, integrators) carries over naturally at the transition p
 | Name | Description |
 |------|-------------|
 | `standard-run` | Business as usual (all defaults) |
+| `bau-technology` | Business as usual + resource-extraction and land-life technology curves from 1975 |
 | `doubled-resources` | Initial NRI doubled to 2e12 |
 | `optimistic-technology` | Technology halves pollution, doubles resource efficiency |
 | `population-stability` | Desired family size drops, population stabilizes |

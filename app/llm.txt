@@ -45,6 +45,7 @@ Example — custom scenario (no diverge):
 | Preset | Description |
 |--------|-------------|
 | standard-run | Business as usual — all defaults, no policy changes |
+| bau-technology | Business as usual plus the model's resource-extraction and land-life technology curves from 1975 |
 | doubled-resources | Initial nonrenewable resources doubled (nri=2e12) |
 | optimistic-technology | Technology halves pollution and doubles resource efficiency |
 | population-stability | Desired family size drops, population stabilizes earlier |
@@ -82,8 +83,9 @@ When a user asks a natural-language question, map it to constant overrides:
 - "What if we needed less food per person?" → `{"sfpc": 180}` (subsistence food/capita, default 230)
 
 ### Policy timing
-- "What if we acted in 2030?" → `{"pyear": 2030}` (policy implementation year, default 1975)
-- The pyear controls when *2 constants activate (e.g., icor2, nruf2, ppgf2 replace icor1, nruf1, ppgf1)
+- "What if we acted in 2030?" → prefer `{"constants": {...}, "diverge_year": 2030}`: history up to 2030 then matches the standard run exactly and every override (paired or not) applies only afterwards
+- `{"pyear": 2030}` only moves the switch year of paired *1/*2 constants (e.g., icor2, nruf2, ppgf2 replace icor1, nruf1, ppgf1); unpaired overrides still apply from 1900. In the standard run all pairs are equal, so pyear alone changes nothing
+- The FCAOR and LLMY technology tables switch at their own years, "fcaortm" and "llmytm" (default 4000 = never, as in World3-03); set e.g. `{"fcaortm": 2030}` to switch on resource-extraction technology
 
 ## Key output variables
 
@@ -121,3 +123,4 @@ Use this to look up any constant's default value or valid range.
 - Use output_variables to reduce response size when you only need specific variables
 - The model always simulates from 1900 for initialization, even if year_min is later
 - Constants ending in "1" apply before pyear; constants ending in "2" apply after pyear
+- For "change course at year X" questions use diverge_year rather than pyear

@@ -18,6 +18,7 @@ test.describe("German locale — data-driven content", () => {
     expect(pills).toContain("Optimistische Technologie");
     expect(pills).toContain("Standardlauf");
     expect(pills).toContain("AI-Skalierung");
+    expect(pills).toContain("Business as usual + Technologie");
   });
 
   test("explore: chart panel titles are translated", async ({ page }) => {

@@ -110,6 +110,7 @@ export function savedScenarioStateToRequest(
   dt?: number;
   pyear?: number;
   iphst?: number;
+  diverge_year?: number;
   constants?: Record<string, number>;
 } {
   const request: {
@@ -118,6 +119,7 @@ export function savedScenarioStateToRequest(
     dt?: number;
     pyear?: number;
     iphst?: number;
+    diverge_year?: number;
     constants?: Record<string, number>;
   } = {};
 
@@ -136,6 +138,9 @@ export function savedScenarioStateToRequest(
   }
   if (controls.iphst !== undefined) {
     request.iphst = controls.iphst;
+  }
+  if (controls.diverge_year !== undefined) {
+    request.diverge_year = controls.diverge_year;
   }
   if (state.constants && Object.keys(state.constants).length > 0) {
     request.constants = { ...state.constants };
