@@ -291,4 +291,92 @@ describe("World3 coupled simulation", () => {
       }
     }
   });
+
+  test("standard run does not depend on the policy year (issue #226)", () => {
+    // Every policy-switched pair is equal in the standard run, and the FCAOR/LLMY
+    // technology tables switch at their own times (fcaortm/llmytm = 4000), so
+    // moving pyear must not alter any output series.
+    const run = (pyear: number) =>
+      simulateWorld3({
+        yearMin: 1900,
+        yearMax: 2300,
+        dt: 0.5,
+        pyear,
+        constants: { ...ModelData.constantDefaults },
+        rawTables: tables,
+      });
+    const reference = run(1975);
+    for (const pyear of [1900, 2026, 2200]) {
+      const other = run(pyear);
+      for (const [name, series] of Object.entries(reference.series)) {
+        expect(other.series[name as World3VariableKey]!.values, `${name} @ pyear=${pyear}`).toEqual(series.values);
+      }
+    }
+  });
+
+  test("divergeYear leaves every output series identical through the intervention year (issue #226)", () => {
+    const divergeYear = 2026;
+    const intervention = {
+      ...ModelData.constantDefaults,
+      nruf2: 0.05,
+      ppgf2: 0.05,
+      lyf2: 2,
+      alic2: 28,
+      iopcd: 300,
+      iet: divergeYear,
+      fcest: divergeYear,
+      pet: divergeYear,
+      zpgt: divergeYear,
+    };
+    const standard = simulateWorld3({
+      yearMin: 1900,
+      yearMax: 2300,
+      dt: 0.5,
+      constants: { ...ModelData.constantDefaults },
+      rawTables: tables,
+    });
+    const diverged = simulateWorld3({
+      yearMin: 1900,
+      yearMax: 2300,
+      dt: 0.5,
+      constants: intervention,
+      baseConstants: { ...ModelData.constantDefaults },
+      divergeYear,
+      rawTables: tables,
+    });
+
+    // Stocks at t are integrated from step t - dt, so the first value that can
+    // differ is the one after the first step that used the new constants.
+    const lastShared = diverged.time.findIndex((t) => t > divergeYear);
+    let compared = 0;
+    for (const [name, series] of Object.entries(standard.series)) {
+      const values = diverged.series[name as World3VariableKey]!.values;
+      expect(values.slice(0, lastShared), name).toEqual(series.values.slice(0, lastShared));
+      compared += 1;
+    }
+    expect(compared).toBeGreaterThan(50);
+    expect(diverged.series.nrfr!.values.at(-1)).not.toBeCloseTo(standard.series.nrfr!.values.at(-1)!, 3);
+  });
+
+  test.each([0.25, 0.5, 1])("resource extraction conserves stock under fast depletion (dt=%s)", (dt) => {
+    // High demand exhausts the remaining stock within one integration step.
+    const r = simulateWorld3({
+      yearMin: 1900,
+      yearMax: 2300,
+      dt,
+      constants: { ...ModelData.constantDefaults, nruf2: 1000, fcaortm: 1975 },
+      rawTables: tables,
+    });
+    const nr = r.series.nr!.values;
+    expect(Math.min(...nr)).toBeGreaterThanOrEqual(0);
+    expect(Math.min(...r.series.nrfr!.values)).toBeGreaterThanOrEqual(0);
+    const nrur = r.series.nrur!.values;
+    const depleted = nr.findIndex((stock) => stock === 0);
+    expect(depleted).toBeGreaterThan(0);
+    expect(nrur[depleted - 1]).toBe(nr[depleted - 1]! / dt);
+    expect(nrur.slice(depleted).every((rate) => rate === 0)).toBe(true);
+    for (let i = 0; i < nr.length - 1; i++) {
+      expect(nr[i + 1]).toBeCloseTo(nr[i]! - dt * nrur[i]!, 6);
+    }
+  });
 });

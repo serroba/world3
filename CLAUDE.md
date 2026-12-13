@@ -44,7 +44,9 @@ The simulation uses a declarative DSL (`world3-equation-dsl.ts`) with four equat
 Every equation is cross-referenced to DYNAMO source in `world3-equation-reference.ts`.
 
 ### Policy switches
-Constants come in pairs (e.g., `icor1`/`icor2`). The `clip()` function switches at `pyear`. Presets like `comprehensive-policy` set `*2` values; `standard-run` has `*1 == *2` (no change).
+Constants come in pairs (e.g., `icor1`/`icor2`). The `clip()` function switches at `pyear`. Presets like `comprehensive-policy` set `*2` values; `standard-run` has `*1 == *2` (no change), so the standard run must not depend on `pyear` (regression-tested).
+
+The FCAOR and LLMY *lookup tables* also come in pairs whose `*2` tables differ (the "resource technology" and "land life technology" curves from World3-03). They do NOT switch at `pyear`: they switch at their own constants `fcaortm` / `llmytm` (default 4000 = never, as in World3-03; the 1974 DGFW standard run has identical tables). Technology presets set them to 1975 explicitly. Never wire a differing table pair to `pyear`.
 
 ### Divergence simulation
 `SimulationRequest.diverge_year` + `base_constants` makes the engine run with base constants until the diverge year, then switch. Only affects rate/policy constants — initial stock values (`nri`, `p1i`, etc.) are set at 1900 and unaffected.

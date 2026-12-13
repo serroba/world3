@@ -33,6 +33,7 @@
   },
   "presets": [
     "standard-run",
+    "bau-technology",
     "doubled-resources",
     "optimistic-technology",
     "population-stability",

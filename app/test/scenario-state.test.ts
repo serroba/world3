@@ -74,6 +74,7 @@ describe("scenario state", () => {
           dt: 0.5,
           pyear: 1975,
           iphst: 1940,
+          diverge_year: 2026,
         },
         constants: { len: 32 },
       }),
@@ -83,6 +84,7 @@ describe("scenario state", () => {
       dt: 0.5,
       pyear: 1975,
       iphst: 1940,
+      diverge_year: 2026,
       constants: { len: 32 },
     });
   });
