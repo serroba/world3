@@ -379,4 +379,33 @@ describe("World3 coupled simulation", () => {
       expect(nr[i + 1]).toBeCloseTo(nr[i]! - dt * nrur[i]!, 6);
     }
   });
+
+  test("a diverge year at the first step diverges nothing, initial stocks included", () => {
+    const constants = { ...ModelData.constantDefaults, nri: 2e12, dcfsn: 2 };
+    const plain = simulateWorld3({ yearMax: 2100, dt: 0.5, constants, rawTables: tables });
+    const diverged = simulateWorld3({
+      yearMax: 2100,
+      dt: 0.5,
+      constants,
+      divergeYear: 1900,
+      baseConstants: { ...ModelData.constantDefaults },
+      rawTables: tables,
+    });
+    for (const key of ["nr", "pop", "le"] as const) {
+      expect(diverged.series[key]!.values).toEqual(plain.series[key]!.values);
+    }
+  });
+
+  test("direct callers that omit the technology switch years get the standard run", () => {
+    const { fcaortm: _f, llmytm: _l, ...older } = ModelData.constantDefaults;
+    const withDefaults = simulateWorld3({ yearMax: 2100, constants: { ...ModelData.constantDefaults }, rawTables: tables });
+    const withoutKeys = simulateWorld3({ yearMax: 2100, constants: older, rawTables: tables });
+    expect(withoutKeys.series.pop!.values).toEqual(withDefaults.series.pop!.values);
+    expect(withoutKeys.series.fcaor!.values).toEqual(withDefaults.series.fcaor!.values);
+  });
+
+  test("the standard run keeps land yield inside the land life tables", () => {
+    const ly = result.series.ly!.values;
+    expect(Math.max(...ly) / ModelData.constantDefaults.ilf!).toBeLessThan(9);
+  });
 });

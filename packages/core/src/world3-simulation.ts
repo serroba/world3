@@ -39,8 +39,18 @@ function requireLookup(lib: Map<string, LookupInterpolator>, name: World3LookupN
   return entry.evaluate;
 }
 
+/**
+ * Defaults for constants added after the first public API. Direct core callers
+ * that predate them keep working: 4000 means the table switch never happens,
+ * as in the World3-03 standard run.
+ */
+const LATE_CONSTANT_DEFAULTS: Partial<Record<World3ConstantKey, number>> = {
+  fcaortm: 4000,
+  llmytm: 4000,
+};
+
 function c(constants: ConstantMap, name: World3ConstantKey): number {
-  const val = constants[name];
+  const val = constants[name] ?? LATE_CONSTANT_DEFAULTS[name];
   if (val === undefined) {
     throw new Error(`Missing constant: ${name}`);
   }
@@ -212,7 +222,11 @@ export function simulateWorld3(options: World3SimulationOptions): SimulationResu
 
   const consts = options.constants ?? /* v8 ignore next */ {};
   const constants = buildConstants(consts);
-  const divergeYear = options.divergeYear;
+  // A diverge year at or before the first step diverges nothing: the whole run,
+  // initial stocks included, uses the requested constants.
+  const divergeYear = options.divergeYear !== undefined && options.divergeYear > simYearMin
+    ? options.divergeYear
+    : undefined;
   const baseConstants = (divergeYear !== undefined && options.baseConstants)
     ? buildConstants(options.baseConstants)
     : null;

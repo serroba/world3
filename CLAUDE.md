@@ -49,7 +49,10 @@ Constants come in pairs (e.g., `icor1`/`icor2`). The `clip()` function switches 
 The FCAOR and LLMY *lookup tables* also come in pairs whose `*2` tables differ (the "resource technology" and "land life technology" curves from World3-03). They do NOT switch at `pyear`: they switch at their own constants `fcaortm` / `llmytm` (default 4000 = never, as in World3-03; the 1974 DGFW standard run has identical tables). Technology presets set them to 1975 explicitly. Never wire a differing table pair to `pyear`.
 
 ### Divergence simulation
-`SimulationRequest.diverge_year` + `base_constants` makes the engine run with base constants until the diverge year, then switch. Only affects rate/policy constants — initial stock values (`nri`, `p1i`, etc.) are set at 1900 and unaffected.
+`SimulationRequest.diverge_year` + `base_constants` makes the engine run with base constants until the diverge year, then switch. Only affects rate/policy constants — initial stock values (`nri`, `p1i`, etc.) are set at 1900 and unaffected. A diverge year at or before 1900 diverges nothing: the whole run uses `constants`. With a preset, the API uses the preset constants before the diverge year.
+
+### Technology at intervention
+The Advanced view's `technology` control (0 off, 1 land life, 2 land life + resources) is UI-only: `savedScenarioStateToRequest` turns it into `llmytm` / `fcaortm` set to the intervention year (or `pyear` if none). Off by default so the standard run stays the World3-03 standard run. Our engine has no World3-03 technology sector, so the curves arrive with no delay or cost: keep the UI note saying so.
 
 ## Build & test
 

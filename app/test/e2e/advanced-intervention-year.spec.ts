@@ -39,7 +39,25 @@ async function openSectorView(page: Page, url: string): Promise<void> {
 test("pyear and intervention year controls explain their semantics", async ({ page }) => {
   await openSectorView(page, "/advanced");
   await expect(page.locator("#control-diverge_year")).toHaveValue("1900");
-  await expect(page.locator(".input-desc--hint")).toHaveCount(2);
+  // pyear, intervention year, and the technology control (its note stays hidden while off).
+  await expect(page.locator(".input-desc--hint:visible")).toHaveCount(3);
+  await expect(page.locator("#control-technology")).toHaveValue("0");
+  await expect(page.locator("#control-technology-note")).toBeHidden();
+});
+
+test("technology at intervention switches the curves on at the intervention year", async ({ page }) => {
+  const state = encodeState({ constants: { lyf2: 10 }, controls: { diverge_year: 2026 } });
+  await openSectorView(page, `/advanced?state=${state}`);
+
+  // A tenfold yield step runs land yield past the land life tables.
+  await expect(page.locator("#advanced-status")).toContainText("land life tables in 2027");
+
+  await page.selectOption("#control-technology", "2");
+  await expect(page.locator("#control-technology-note")).toContainText("switch on in 2026");
+  await expect.poll(() => {
+    const encoded = new URL(page.url()).searchParams.get("state");
+    return encoded ? JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")).controls : null;
+  }).toEqual({ diverge_year: 2026, technology: 2 });
 });
 
 test("intervention year keeps standard history until that year, then diverges", async ({ page }) => {

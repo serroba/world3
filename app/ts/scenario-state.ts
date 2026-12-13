@@ -102,6 +102,85 @@ export function buildAdvancedScenarioHash(state: SavedScenarioState): string {
   return query ? `/advanced?${query}` : "/advanced";
 }
 
+/**
+ * "Technology at intervention" (issue #227). Switches World3-03's technology
+ * curves on (LLMY2 for land life, FCAOR2 for resources) at the intervention
+ * year. Stored as a numeric control so it round-trips in saved state and URLs.
+ * Off by default: the standard run keeps both curves off.
+ */
+export const TECHNOLOGY_CONTROL = "technology";
+export const TECHNOLOGY_OFF = 0;
+export const TECHNOLOGY_LAND_LIFE = 1;
+export const TECHNOLOGY_LAND_LIFE_AND_RESOURCES = 2;
+
+/** First simulated year: an intervention year at or before it diverges nothing. */
+const FIRST_YEAR = 1900;
+const DEFAULT_POLICY_YEAR = 1975;
+
+/**
+ * The year the technology curves switch on: the intervention year when one is
+ * set, otherwise the policy year (as in the technology presets).
+ */
+export function technologySwitchYear(controls: Record<string, number>): number {
+  const divergeYear = controls.diverge_year;
+  if (divergeYear !== undefined && divergeYear > FIRST_YEAR) {
+    return divergeYear;
+  }
+  return controls.pyear ?? DEFAULT_POLICY_YEAR;
+}
+
+/**
+ * Turn the technology control into the switch-year constants it stands for.
+ * A switch year the user set by hand in the constants wins.
+ */
+export function technologyConstants(
+  controls: Record<string, number>,
+  constants: Record<string, number> = {},
+): Record<string, number> {
+  const level = controls[TECHNOLOGY_CONTROL] ?? TECHNOLOGY_OFF;
+  if (level === TECHNOLOGY_OFF) {
+    return constants;
+  }
+  const year = technologySwitchYear(controls);
+  const result = { ...constants };
+  result.llmytm ??= year;
+  if (level === TECHNOLOGY_LAND_LIFE_AND_RESOURCES) {
+    result.fcaortm ??= year;
+  }
+  return result;
+}
+
+/**
+ * Largest x of the LLMY lookup tables (land yield / inherent land fertility),
+ * from data/functions-table-world3.json. Beyond it the tables repeat their
+ * last value, so the model no longer says how land erodes.
+ */
+export const LLMY_TABLE_MAX_RATIO = 9;
+
+export type YieldBeyondTables = {
+  /** First year land yield passes the end of the LLMY tables. */
+  year: number;
+  /** Highest land yield, as a multiple of inherent land fertility. */
+  peakRatio: number;
+};
+
+/** Find when land yield runs past the LLMY tables, or null if it never does. */
+export function findYieldBeyondTables(
+  time: ArrayLike<number>,
+  landYield: ArrayLike<number>,
+  inherentLandFertility: number,
+): YieldBeyondTables | null {
+  let year: number | null = null;
+  let peakRatio = 0;
+  const count = Math.min(time.length, landYield.length);
+  for (let i = 0; i < count; i++) {
+    const ratio = (landYield[i] ?? 0) / inherentLandFertility;
+    if (ratio > peakRatio) peakRatio = ratio;
+    if (year === null && ratio > LLMY_TABLE_MAX_RATIO) year = time[i] ?? null;
+  }
+  return year === null ? null : { year, peakRatio };
+}
+
 export function savedScenarioStateToRequest(
   state: SavedScenarioState,
 ): {
@@ -142,8 +221,9 @@ export function savedScenarioStateToRequest(
   if (controls.diverge_year !== undefined) {
     request.diverge_year = controls.diverge_year;
   }
-  if (state.constants && Object.keys(state.constants).length > 0) {
-    request.constants = { ...state.constants };
+  const constants = technologyConstants(controls, state.constants);
+  if (Object.keys(constants).length > 0) {
+    request.constants = { ...constants };
   }
 
   return request;
@@ -172,6 +252,10 @@ declare global {
       buildCompareScenarioHash: typeof buildCompareScenarioHash;
       normalizeSavedScenarioState: typeof normalizeSavedScenarioState;
       savedScenarioStateToRequest: typeof savedScenarioStateToRequest;
+      technologySwitchYear: typeof technologySwitchYear;
+      findYieldBeyondTables: typeof findYieldBeyondTables;
+      TECHNOLOGY_CONTROL: typeof TECHNOLOGY_CONTROL;
+      LLMY_TABLE_MAX_RATIO: typeof LLMY_TABLE_MAX_RATIO;
     };
   }
 }
@@ -183,4 +267,8 @@ window.ScenarioState = {
   buildCompareScenarioHash,
   normalizeSavedScenarioState,
   savedScenarioStateToRequest,
+  technologySwitchYear,
+  findYieldBeyondTables,
+  TECHNOLOGY_CONTROL,
+  LLMY_TABLE_MAX_RATIO,
 };

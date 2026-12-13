@@ -121,7 +121,9 @@ const AdvancedView = (() => {
       ...Object.keys(editedControls).map((key) => ({
         type: "control",
         key,
-        label: UI.labelControl(key, State.scenarioControlMeta[key]?.full_name || key),
+        label: key === ScenarioState.TECHNOLOGY_CONTROL
+          ? I18n.t("advanced.technology.label")
+          : UI.labelControl(key, State.scenarioControlMeta[key]?.full_name || key),
       })),
       ...Object.keys(editedConstants).map((key) => ({
         type: "constant",
@@ -133,6 +135,7 @@ const AdvancedView = (() => {
   }
 
   function renderScenarioSummary() {
+    updateTechnologyNote();
     const el = document.getElementById("advanced-scenario-summary");
     if (!el) return;
 
@@ -295,6 +298,85 @@ const AdvancedView = (() => {
     diverge_year: "advanced.control_hint.diverge_year",
   };
 
+  // ---------------------------------------------------------------------------
+  // Technology at intervention (issue #227)
+  // ---------------------------------------------------------------------------
+
+  const TECHNOLOGY_LEVELS = [
+    [0, "advanced.technology.off"],
+    [1, "advanced.technology.land_life"],
+    [2, "advanced.technology.land_life_and_resources"],
+  ];
+
+  function buildTechnologyControl() {
+    const key = ScenarioState.TECHNOLOGY_CONTROL;
+    const group = UI.el("div", "input-group");
+    const label = document.createElement("label");
+    label.textContent = I18n.t("advanced.technology.label");
+    label.setAttribute("for", "control-technology");
+    group.appendChild(label);
+    group.appendChild(UI.el("div", "input-desc input-desc--hint", I18n.t("advanced.technology.hint")));
+
+    const row = UI.el("div", "input-row");
+    const select = document.createElement("select");
+    select.id = "control-technology";
+    TECHNOLOGY_LEVELS.forEach(([value, textKey]) => {
+      const option = document.createElement("option");
+      option.value = String(value);
+      option.textContent = I18n.t(textKey);
+      select.appendChild(option);
+    });
+    select.value = String(editedControls[key] ?? 0);
+    select.addEventListener("change", () => {
+      const value = parseInt(select.value, 10);
+      if (value > 0) {
+        editedControls[key] = value;
+      } else {
+        delete editedControls[key];
+      }
+      renderScenarioSummary();
+      syncScenarioUrl();
+      triggerSimulation();
+    });
+    row.appendChild(select);
+    group.appendChild(row);
+
+    const note = UI.el("div", "input-desc input-desc--hint");
+    note.id = "control-technology-note";
+    note.setAttribute("aria-live", "polite");
+    group.appendChild(note);
+    return group;
+  }
+
+  /** Say when the curves switch on, and what the engine leaves out. */
+  function updateTechnologyNote() {
+    const note = document.getElementById("control-technology-note");
+    if (!note) return;
+    const on = (editedControls[ScenarioState.TECHNOLOGY_CONTROL] ?? 0) > 0;
+    note.hidden = !on;
+    note.textContent = on
+      ? I18n.t("advanced.technology.on_note", {
+        year: ScenarioState.technologySwitchYear(editedControls),
+      })
+      : "";
+  }
+
+  /** Warn when land yield runs past the end of the land life tables. */
+  function renderYieldWarning(result, statusEl) {
+    const landYield = result.series.ly?.values;
+    if (!statusEl || !landYield) return;
+    const ilf = editedConstants.ilf ?? State.constantDefaults.ilf;
+    const beyond = ScenarioState.findYieldBeyondTables(result.time, landYield, ilf);
+    if (!beyond) return;
+    const card = UI.el("div", "card", I18n.t("advanced.yield_beyond_tables", {
+      year: Math.round(beyond.year),
+      peak: Math.round(beyond.peakRatio),
+      max: ScenarioState.LLMY_TABLE_MAX_RATIO,
+    }));
+    card.setAttribute("role", "note");
+    statusEl.appendChild(card);
+  }
+
   function buildAccordions(container) {
     container.innerHTML = "";
 
@@ -401,6 +483,9 @@ const AdvancedView = (() => {
 
       controlBody.appendChild(group);
     }
+
+    controlBody.appendChild(buildTechnologyControl());
+    updateTechnologyNote();
 
     controlDetails.appendChild(controlBody);
     container.appendChild(controlDetails);
@@ -650,15 +735,15 @@ const AdvancedView = (() => {
     if (statusEl) statusEl.innerHTML = "";
 
     try {
-      const request = {};
-      Object.assign(request, editedControls);
-      if (Object.keys(editedConstants).length > 0) {
-        request.constants = { ...editedConstants };
-      }
+      const request = ScenarioState.savedScenarioStateToRequest({
+        controls: editedControls,
+        constants: editedConstants,
+      });
       const result = await SimulationProvider.simulate(request, { signal });
       if (runId !== runSequence) return;
 
       latestResult = result;
+      renderYieldWarning(result, statusEl);
       await renderChartResults(result);
       if (runId !== runSequence) return;
       setChartsLoading(false);
