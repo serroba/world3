@@ -29,6 +29,7 @@
   Router.register("/explore", "view-explore", ExploreView.render);
   Router.register("/compare", "view-compare", CompareView.render);
   Router.register("/advanced", "view-advanced", AdvancedView.render);
+  Router.register("/rescue", "view-rescue", RescueView.render);
   Router.register("/calibrate", "view-calibrate", CalibrateView.render);
   Router.register("/what-is-world3", "view-what-is-world3", WhatIsWorld3View.render);
   Router.register("/limits-to-growth-model", "view-limits-to-growth", LimitsToGrowthView.render);

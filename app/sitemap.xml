@@ -4314,6 +4314,622 @@
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/advanced" />
   </url>
   <url>
+    <loc>https://limits.world/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/es/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/pt-BR/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/pt-PT/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/fr/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/de/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/it/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/nl/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/hu/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/pl/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/tr/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/ru/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/uk/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/ar/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/hi/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/bn/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/id/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/vi/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/th/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/ja/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/zh-CN/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
+    <loc>https://limits.world/zh-TW/rescue</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limits.world/rescue" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://limits.world/es/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://limits.world/pt-BR/rescue" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://limits.world/pt-PT/rescue" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://limits.world/fr/rescue" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limits.world/de/rescue" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://limits.world/it/rescue" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://limits.world/nl/rescue" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://limits.world/hu/rescue" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limits.world/pl/rescue" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://limits.world/tr/rescue" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://limits.world/ru/rescue" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://limits.world/uk/rescue" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://limits.world/ar/rescue" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://limits.world/hi/rescue" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://limits.world/bn/rescue" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://limits.world/id/rescue" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://limits.world/vi/rescue" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://limits.world/th/rescue" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://limits.world/ja/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://limits.world/zh-CN/rescue" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://limits.world/zh-TW/rescue" />
+  </url>
+  <url>
     <loc>https://limits.world/calibrate</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

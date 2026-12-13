@@ -10,6 +10,7 @@ js/i18n.js
 js/model-data.js
 js/model-domain.js
 js/scenario-controls.js
+js/rescue-explorer.js
 js/scenario-state.js
 js/simulation-contracts.js
 js/simulation-provider.js

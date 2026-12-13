@@ -24,6 +24,7 @@ const ROUTES = [
   { path: "/explore", priority: "0.9" },
   { path: "/compare", priority: "0.7" },
   { path: "/advanced", priority: "0.7" },
+  { path: "/rescue", priority: "0.7" },
   { path: "/calibrate", priority: "0.6" },
   { path: "/developers", priority: "0.5" },
   { path: "/what-is-world3", priority: "0.8" },
