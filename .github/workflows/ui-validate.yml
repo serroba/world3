@@ -113,7 +113,7 @@ jobs:
 
       - name: Lint JavaScript
         working-directory: app
-        run: npx --yes eslint@latest js/
+        run: npm run lint:js
 
       - name: Lint core TypeScript (strict)
         working-directory: app

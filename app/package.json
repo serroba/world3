@@ -17,20 +17,21 @@
     "typecheck:cli": "tsc -p tsconfig.cli.json --noEmit",
     "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
     "lint:locales": "node scripts/check-locales.js",
-    "lint:app": "eslint ts/*.ts",
+    "lint:app": "oxlint ts/*.ts",
     "prelint:app": "npm run sync:core",
-    "lint:core": "eslint ts/core/",
+    "lint:core": "oxlint ts/core/*.ts",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "lint:js": "oxlint js/*.js js/views/*.js"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^29.0.1",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
 }
