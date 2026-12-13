@@ -316,7 +316,7 @@
   "compare.diverge_or": "hoặc",
   "compare.diverge_clear": "Xóa",
   "preset.recalibration-2023.name": "Hiệu chuẩn lại 2023",
-  "preset.recalibration-2023.description": "Hiệu chuẩn lại của Nebel et al. 2023 — hằng số được điều chỉnh theo dữ liệu thực nghiệm 1970–2020.",
+  "preset.recalibration-2023.description": "Hiệu chuẩn lại của Nebel et al. 2023 — hằng số được điều chỉnh theo dữ liệu thực nghiệm 1970–2020. Ở đây chỉ gần đúng: được hiệu chỉnh trong PyWorld3-03, vốn có khu vực công nghệ mà công cụ này không có.",
   "compare.year_placeholder": "Năm",
   "chart.annotation.now": "Hiện tại",
   "chart.annotation.policy": "Chính sách",

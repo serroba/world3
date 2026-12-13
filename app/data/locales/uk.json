@@ -316,7 +316,7 @@
   "compare.diverge_or": "або",
   "compare.diverge_clear": "Очистити",
   "preset.recalibration-2023.name": "Рекалібрування 2023",
-  "preset.recalibration-2023.description": "Рекалібрування Nebel et al. 2023 — константи підігнані до емпіричних даних 1970–2020.",
+  "preset.recalibration-2023.description": "Рекалібрування Nebel et al. 2023 — константи підігнані до емпіричних даних 1970–2020. Тут наближено: підібрано в PyWorld3-03, де є технологічний сектор, якого немає в цьому рушії.",
   "compare.year_placeholder": "Рік",
   "chart.annotation.now": "Зараз",
   "chart.annotation.policy": "Політика",

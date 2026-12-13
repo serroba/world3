@@ -237,7 +237,7 @@
   "preset.population-stability.name": "ثبات جمعیت",
   "preset.population-stability.description": "اگر اندازه خانواده مطلوب کاهش یابد و جمعیت زودتر تثبیت شود چه می‌شود؟",
   "preset.recalibration-2023.name": "بازکالیبراسیون ۲۰۲۳",
-  "preset.recalibration-2023.description": "بازکالیبراسیون نبل و همکاران ۲۰۲۳ — ثابت‌ها با داده‌های تجربی ۱۹۷۰–۲۰۲۰ تنظیم شده.",
+  "preset.recalibration-2023.description": "بازکالیبراسیون نبل و همکاران ۲۰۲۳ — ثابت‌ها با داده‌های تجربی ۱۹۷۰–۲۰۲۰ تنظیم شده. در اینجا تقریبی است: در PyWorld3-03 برازش شده که بخش فناوری دارد و این موتور ندارد.",
   "preset.bau-technology.name": "روند عادی + فناوری",
   "preset.bau-technology.description": "روند عادی، به‌همراه استخراج ارزان‌تر منابع و زمین‌های کشاورزی بادوام‌تر از سال 1975 (منحنی‌های فناوری مدل).",
   "preset.standard-run.name": "اجرای استاندارد",

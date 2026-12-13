@@ -155,7 +155,8 @@ describe("charts", () => {
     ]);
 
     function hasPolicySwitch(constants: Record<string, unknown>): boolean {
-      return Object.keys(constants).some((k) => POLICY_SWITCH_KEYS.has(k));
+      return Object.keys(constants).some((k) => POLICY_SWITCH_KEYS.has(k)
+        && !(k.endsWith("2") && constants[`${k.slice(0, -1)}1`] === constants[k]));
     }
 
     test("comprehensive-policy has policy-switch constants", async () => {

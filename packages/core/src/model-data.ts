@@ -233,14 +233,19 @@ export const ModelData: ModelDataPayload = {
     },
     {
       name: "recalibration-2023",
-      description: "Nebel et al. 2023 recalibration — constants fitted to 1970–2020 empirical data.",
+      description: "Nebel et al. 2023 recalibration — constants fitted to 1970–2020 empirical data. Approximate here: fitted in PyWorld3-03, which has a technology sector this engine lacks.",
       constants: {
+        // Paired constants get the same value on both sides: the recalibration
+        // is not a 1975 policy change, so it must not revert at pyear.
         alic1: 15.24,
+        alic2: 15.24,
         pptd1: 116.38,
+        pptd2: 116.38,
         hsid: 38.24,
         lpd: 33.84,
         ppgf1: 1.53,
-        lfpf: 0.75,
+        ppgf2: 1.53,
+        lfpf: 1.02,
         alln: 1351.2,
         palt: 4220000000.0,
         nri: 1300000000000.0,

@@ -316,7 +316,7 @@
   "compare.diverge_or": "lub",
   "compare.diverge_clear": "Wyczyść",
   "preset.recalibration-2023.name": "Rekalibracja 2023",
-  "preset.recalibration-2023.description": "Rekalibracja Nebel et al. 2023 — stałe dopasowane do danych empirycznych z lat 1970–2020.",
+  "preset.recalibration-2023.description": "Rekalibracja Nebel et al. 2023 — stałe dopasowane do danych empirycznych z lat 1970–2020. Tu tylko w przybliżeniu: dopasowano ją w PyWorld3-03, który ma sektor technologii, którego ten silnik nie ma.",
   "compare.year_placeholder": "Rok",
   "chart.annotation.now": "Teraz",
   "chart.annotation.policy": "Polityka",

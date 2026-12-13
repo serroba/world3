@@ -316,7 +316,7 @@
   "compare.diverge_or": "या",
   "compare.diverge_clear": "मिटाएँ",
   "preset.recalibration-2023.name": "पुनर्अंशांकन 2023",
-  "preset.recalibration-2023.description": "Nebel et al. 2023 पुनर्अंशांकन — 1970–2020 अनुभवजन्य डेटा से समायोजित स्थिरांक।",
+  "preset.recalibration-2023.description": "Nebel et al. 2023 पुनर्अंशांकन — 1970–2020 अनुभवजन्य डेटा से समायोजित स्थिरांक। यहाँ अनुमानित: इसे PyWorld3-03 में फिट किया गया, जिसमें एक तकनीकी क्षेत्र है जो इस इंजन में नहीं है।",
   "compare.year_placeholder": "वर्ष",
   "chart.annotation.now": "अभी",
   "chart.annotation.policy": "नीति",
