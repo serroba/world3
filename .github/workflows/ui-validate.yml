@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - ".github/workflows/ui-validate.yml"
   pull_request:
     branches: [main]
     paths:
       - "app/**"
+      - ".github/workflows/ui-validate.yml"
 
 permissions:
   contents: read
@@ -141,8 +143,14 @@ jobs:
           cd app
           status=0
 
-          # Must be valid XML
-          if ! python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')" 2>/dev/null; then
+          # Must be valid XML (jsdom's DOMParser, already a dev dependency: no Python)
+          if ! node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import { JSDOM } from 'jsdom';
+            const { DOMParser } = new JSDOM().window;
+            const doc = new DOMParser().parseFromString(readFileSync('sitemap.xml', 'utf8'), 'application/xml');
+            process.exit(doc.getElementsByTagName('parsererror').length ? 1 : 0);
+          "; then
             echo "::error::sitemap.xml is not valid XML"
             status=1
           fi
@@ -171,8 +179,13 @@ jobs:
           # Extract unique base routes from the sitemap (strip domain and locale prefix)
           sitemap_routes=$(grep '<loc>' sitemap.xml | sed 's|.*<loc>||;s|</loc>.*||' | \
             sed 's|https://limits.world||' | \
-            sed -E 's|^/[a-z]{2}(-[A-Za-z]{2,})?(/|$)|\2|' | \
+            sed -E 's#^/[a-z]{2}(-[A-Za-z]{2,})?(/|$)#\2#' | \
             sort -u)
+          # Guard: a broken pipeline above once left this empty, so the check passed vacuously.
+          if [ -z "$sitemap_routes" ]; then
+            echo "::error::no routes extracted from sitemap.xml"
+            status=1
+          fi
           for base_path in $sitemap_routes; do
             if [ "$base_path" = "/" ]; then continue; fi
             if ! grep -q "\"${base_path}\"" js/app.js; then
