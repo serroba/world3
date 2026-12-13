@@ -6,11 +6,13 @@ on:
     paths:
       - "app/openapi.json"
       - "app/agent.json"
+      - ".github/workflows/openapi-validate.yml"
   pull_request:
     branches: [main]
     paths:
       - "app/openapi.json"
       - "app/agent.json"
+      - ".github/workflows/openapi-validate.yml"
 
 permissions:
   contents: read
@@ -28,7 +30,11 @@ jobs:
           node-version: "26"
 
       - name: Validate OpenAPI spec
-        run: npx --yes @redocly/cli lint app/openapi.json --extends minimal
+        # Pinned: an unpinned npx --yes would run whatever version is latest.
+        run: npx --yes @redocly/cli@2.91.0 lint app/openapi.json --extends minimal
 
       - name: Validate agent.json is valid JSON
-        run: node -e "JSON.parse(require('fs').readFileSync('app/agent.json','utf8')); console.log('agent.json: valid')"
+        # Block scalar: the ": " inside the command broke YAML parsing, so this
+        # workflow never ran.
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('app/agent.json','utf8')); console.log('agent.json: valid')"
