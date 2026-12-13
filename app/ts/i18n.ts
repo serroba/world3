@@ -47,8 +47,10 @@ const STORAGE_KEY = "world3.locale";
 const AUTO_LOCALE = "auto";
 const DEFAULT_LOCALE = "en";
 
+const DEFAULT_SUPPORTED_LOCALE: SupportedLocale = { code: DEFAULT_LOCALE, nativeLabel: "English", direction: "ltr" };
+
 export const SUPPORTED_LOCALES: readonly SupportedLocale[] = [
-  { code: "en", nativeLabel: "English", direction: "ltr" },
+  DEFAULT_SUPPORTED_LOCALE,
   { code: "es", nativeLabel: "Español", direction: "ltr" },
   { code: "pt-BR", nativeLabel: "Português (Brasil)", direction: "ltr", fallback: "pt-PT" },
   { code: "pt-PT", nativeLabel: "Português (Portugal)", direction: "ltr" },
@@ -138,7 +140,7 @@ export function resolveSupportedLocale(locale: string): SupportedLocale {
       }
     }
   }
-  return SUPPORTED_LOCALE_MAP.get(DEFAULT_LOCALE)!;
+  return DEFAULT_SUPPORTED_LOCALE;
 }
 
 function interpolate(
@@ -229,8 +231,7 @@ function appendLocalizedHtml(
     }
 
     if (slash) {
-      while (stack.length > 0) {
-        const last = stack.pop()!;
+      for (let last = stack.pop(); last !== undefined; last = stack.pop()) {
         currentParent = stack.at(-1) ?? node;
         if (last.tagName.toUpperCase() === tagName) {
           break;
@@ -312,7 +313,8 @@ export function createI18n(options: I18nOptions = {}): I18nApi {
 
     const nodes = root.querySelectorAll<HTMLElement>("[data-i18n]");
     nodes.forEach((node) => {
-      const key = node.dataset.i18n!;
+      const key = node.dataset.i18n;
+      if (key === undefined) return;
       const attr = node.dataset.i18nAttr;
       const translated = t(key, undefined, node.textContent ?? "");
       if (attr) {

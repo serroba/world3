@@ -89,6 +89,15 @@ export function requireWorld3RuntimeValue(
   return value;
 }
 
+export function requireWorld3Integrators(
+  context: World3DerivedEquationContext,
+): World3SimulationIntegrators {
+  if (context.integrators === undefined) {
+    throw new Error("Missing integrators for derived equation");
+  }
+  return context.integrators;
+}
+
 export type World3DerivedEquation<K extends World3DerivedEquationKey = World3DerivedEquationKey> =
   {
     kind: "derived-equation";

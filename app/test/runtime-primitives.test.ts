@@ -6,6 +6,7 @@ import {
   Smooth,
   createSeriesBuffer,
   createTimeGrid,
+  readAt,
 } from "../ts/core/runtime-primitives.ts";
 
 describe("runtime primitives", () => {
@@ -56,5 +57,13 @@ describe("runtime primitives", () => {
     expect(delay.step(2, 3)).toBe(4);
     expect(delay.step(3, 3)).toBe(4);
     expect(delay.step(4, 3)).toBeCloseTo(10, 6);
+  });
+
+  test("readAt returns in-range values and throws out of range", () => {
+    const buffer = Float64Array.from([1.5, 2.5]);
+    expect(readAt(buffer, 0)).toBe(1.5);
+    expect(readAt(buffer, 1)).toBe(2.5);
+    expect(() => readAt(buffer, 2)).toThrow(RangeError);
+    expect(() => readAt(buffer, -1)).toThrow("Series index -1 is outside 0..1");
   });
 });

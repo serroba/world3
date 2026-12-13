@@ -165,13 +165,6 @@ const CalibrateView = (() => {
       panel.appendChild(wrap);
       container.appendChild(panel);
 
-      // Build overlay chart: simulation line + observed scatter
-      const simData = simResult.time.map((t, i) => ({ x: t, y: simSeries.values[i] }));
-      const obsData = m.overlap_years.map((yr, i) => {
-        // We don't have raw observed values in the response; show overlap range only
-        return null;
-      }).filter(Boolean);
-
       // Render simulation line using Charts.renderSingle
       Charts.renderSingle(canvas, simResult.time, simResult.series, [varKey]);
     });

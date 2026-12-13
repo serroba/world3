@@ -107,7 +107,7 @@ function cssVar(name: string): string {
 }
 
 function colorForVar(varKey: string, colorIndex: number): string {
-  return SERIES_COLORS[varKey] ?? FALLBACK_COLORS[colorIndex % FALLBACK_COLORS.length]!;
+  return SERIES_COLORS[varKey] ?? FALLBACK_COLORS[colorIndex % FALLBACK_COLORS.length] ?? "#1f77b4";
 }
 
 function normalizeYear(year: number): number {
@@ -522,7 +522,7 @@ export function renderSingle(
   const axisMap = opts._axisMap;
   delete (opts as Record<string, unknown>)._axisMap;
   const datasets = varKeys.map((key, i) =>
-    makeDataset(time, series, key, i, false, axisMap[key]!),
+    makeDataset(time, series, key, i, false, axisMap[key] ?? "y"),
   );
   new Chart(canvas, { type: "line", data: { datasets }, options: opts });
 }
@@ -544,10 +544,10 @@ export function renderCompare(
   const datasets: Record<string, unknown>[] = [];
   varKeys.forEach((key, i) => {
     const metaName = UI.labelVariable(key, (State.variableMeta[key] ?? {}).full_name ?? key);
-    const dsA = makeDataset(resultA.time, resultA.series, key, i, false, axisMap[key]!);
+    const dsA = makeDataset(resultA.time, resultA.series, key, i, false, axisMap[key] ?? "y");
     dsA.label = `${metaName} (${labelA})`;
     datasets.push(dsA);
-    const dsB = makeDataset(resultB.time, resultB.series, key, i, true, axisMap[key]!);
+    const dsB = makeDataset(resultB.time, resultB.series, key, i, true, axisMap[key] ?? "y");
     dsB.label = `${metaName} (${labelB})`;
     datasets.push(dsB);
   });

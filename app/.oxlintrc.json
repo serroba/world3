@@ -25,7 +25,7 @@
         "no-unused-vars": [
           "warn",
           {
-            "varsIgnorePattern": "^(State|Router|UI|Charts|ModelData|SimulationProvider|buildSimulationRequestFromPreset|resolveScenarioRequest|IntroView|ExploreView|CompareView|AdvancedView|_)",
+            "varsIgnorePattern": "^(State|Router|UI|Charts|ModelData|SimulationProvider|buildSimulationRequestFromPreset|resolveScenarioRequest|[A-Z][A-Za-z0-9]*View$|MATH_EXPLAINERS$|MODEL_SECTIONS$|_)",
             "caughtErrorsIgnorePattern": "^_"
           }
         ],
@@ -68,7 +68,13 @@
             "caughtErrorsIgnorePattern": "^_"
           }
         ],
-        "eqeqeq": "warn",
+        "eqeqeq": [
+          "warn",
+          "always",
+          {
+            "null": "ignore"
+          }
+        ],
         "no-var": "error",
         "prefer-const": "warn"
       },
