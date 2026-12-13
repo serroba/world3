@@ -109,6 +109,7 @@
       <li><a href="/explore" data-i18n="nav.explore">Explore</a></li>
       <li><a href="/compare" data-i18n="nav.compare">Compare</a></li>
       <li><a href="/advanced" data-i18n="nav.advanced">Advanced</a></li>
+      <li><a href="/rescue" data-i18n="nav.rescue">Rescue</a></li>
       <li><a href="/calibrate" data-i18n="nav.calibrate">Calibrate</a></li>
       <li><a href="/developers">API</a></li>
     </ul>
@@ -316,6 +317,66 @@
       <div class="view-links">
         <a href="/advanced" class="btn btn-outline btn-sm" data-i18n="action.edit_constants">Edit constants</a>
         <a href="/calibrate" class="btn btn-outline btn-sm" data-i18n="action.calibrate_from_data">Calibrate from data</a>
+      </div>
+    </div>
+
+    <!-- RESCUE EXPLORER VIEW -->
+    <div id="view-rescue" class="view">
+      <h2 class="section-title" data-i18n="rescue.title">Rescue explorer</h2>
+      <p class="text-muted mb-lg" data-i18n="rescue.subtitle">When does a rescue still work? Pick a rescue package and see, for every year it could start, whether the world avoids collapse by 2100.</p>
+      <div class="rescue-controls card mb-lg">
+        <div class="input-group">
+          <label for="rescue-baseline" data-i18n="rescue.baseline">Baseline</label>
+          <select id="rescue-baseline">
+            <option value="standard-run" data-i18n="preset.standard-run.name">Standard run</option>
+            <option value="recalibration-2023" data-i18n="preset.recalibration-2023.name">Recalibration 2023</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="rescue-package" data-i18n="rescue.package">Rescue package</label>
+          <select id="rescue-package">
+            <option value="strongest" data-i18n="rescue.package.strongest">Strongest</option>
+            <option value="moderate" data-i18n="rescue.package.moderate">Moderate</option>
+          </select>
+          <div class="input-desc" id="rescue-package-desc"></div>
+        </div>
+        <div class="input-group">
+          <label for="rescue-technology" data-i18n="advanced.technology.label">Technology at intervention</label>
+          <select id="rescue-technology">
+            <option value="0" data-i18n="advanced.technology.off">Off (standard run)</option>
+            <option value="1" data-i18n="advanced.technology.land_life">Land life</option>
+            <option value="2" data-i18n="advanced.technology.land_life_and_resources">Land life + resources</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="rescue-check"><input type="checkbox" id="rescue-zero-growth"> <span data-i18n="rescue.zero_growth">Force zero population growth from the intervention year</span></label>
+          <div class="input-desc" data-i18n="rescue.zero_growth_hint">World3's equilibrium policy: births are set equal to deaths. In late rescues it can hold a large population in famine.</div>
+        </div>
+      </div>
+      <div id="rescue-status" aria-live="polite"></div>
+      <div id="rescue-summary" class="card mb-lg" aria-live="polite"></div>
+      <div class="chart-panel mb-lg">
+        <div class="chart-panel__header"><span class="chart-panel__title" data-i18n="rescue.sweep_title">Life expectancy in 2100, by the year the rescue starts</span></div>
+        <div class="chart-container"><canvas id="rescue-sweep"></canvas></div>
+        <div class="rescue-key">
+          <span class="rescue-key__item"><span class="rescue-key__swatch rescue-key__swatch--holds"></span><span data-i18n="rescue.key.holds">Holds</span></span>
+          <span class="rescue-key__item"><span class="rescue-key__swatch rescue-key__swatch--recovers"></span><span data-i18n="rescue.key.recovers">Recovers only after a collapse</span></span>
+          <span class="rescue-key__item"><span class="rescue-key__swatch rescue-key__swatch--fails"></span><span data-i18n="rescue.key.fails">Fails</span></span>
+        </div>
+        <p class="input-desc rescue-note" data-i18n="rescue.range_note_html" data-i18n-html="true">Shaded years come after the baseline's industrial output peak. The model's relationships were calibrated only on the rising edge, so results there, good or bad, are outside its calibrated range (<a href="https://doi.org/10.1111/jiec.13442" target="_blank" rel="noopener">Nebel et al. 2023</a>, section 4.3).</p>
+      </div>
+      <div class="input-group mb-lg">
+        <label for="rescue-year"><span data-i18n="rescue.year_label">Rescue starts in</span> <strong id="rescue-year-value"></strong></label>
+        <input type="range" id="rescue-year" min="2000" max="2090" step="1">
+        <div class="input-desc" id="rescue-year-verdict" aria-live="polite"></div>
+      </div>
+      <div id="rescue-detail" class="grid-2">
+        <div class="chart-panel"><div class="chart-panel__header"><span class="chart-panel__title" data-i18n="rescue.detail_people">Population and life expectancy</span></div><div class="chart-container"><canvas id="rescue-detail-people"></canvas></div></div>
+        <div class="chart-panel"><div class="chart-panel__header"><span class="chart-panel__title" data-i18n="rescue.detail_economy">Food and industrial output per person</span></div><div class="chart-container"><canvas id="rescue-detail-economy"></canvas></div></div>
+      </div>
+      <div class="view-links">
+        <button id="rescue-copy-link" class="btn btn-outline btn-sm" data-i18n="advanced.copy_link">Copy share link</button>
+        <a id="rescue-open-advanced" href="/advanced" class="btn btn-outline btn-sm" data-i18n="rescue.open_advanced">Open this run in Advanced</a>
       </div>
     </div>
 
@@ -577,6 +638,7 @@
 <script type="module" src="js/browser-native.js"></script>
 <script type="module" src="js/model-domain.js"></script>
 <script type="module" src="js/scenario-state.js"></script>
+<script type="module" src="js/rescue-explorer.js"></script>
 <script defer src="js/state.js"></script>
 <script defer src="js/ui.js"></script>
 <script defer src="js/math-explainers.js"></script>
@@ -592,6 +654,7 @@
 <script defer src="js/views/explore.js"></script>
 <script defer src="js/views/compare.js"></script>
 <script defer src="js/views/advanced.js"></script>
+<script defer src="js/views/rescue.js"></script>
 <script defer src="js/views/calibrate.js"></script>
 <script defer src="js/views/what-is-world3.js"></script>
 <script defer src="js/views/limits-to-growth.js"></script>

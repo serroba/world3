@@ -64,6 +64,13 @@ const ROUTE_META: Record<string, RouteMeta> = {
     ogDescription:
       "Adjust every World3 parameter and run fully custom simulations.",
   },
+  "/rescue": {
+    title: "Rescue Explorer — When Does a Rescue Still Work? | World3 Simulator",
+    description:
+      "Pick a World3 rescue package and see, for every year it could start, whether the world avoids collapse by 2100. Years past the model's calibrated range are marked.",
+    ogDescription:
+      "When does a rescue still work? Run a World3 rescue package for every start year from 2000 to 2090.",
+  },
   "/faq": {
     title: "FAQ | World3 Simulator",
     description:

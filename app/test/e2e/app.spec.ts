@@ -16,7 +16,7 @@ test("explore view supports sector cards and classic combined chart", async ({ p
   await page.getByRole("button", { name: "Classic single chart" }).click();
   await page.waitForURL(/view=combined/);
   await expect(page.locator("#explore-charts canvas")).toHaveCount(1);
-  await expect(page.locator(".chart-panel__title")).toContainText("Classic World3 Overview");
+  await expect(page.locator("#view-explore .chart-panel__title")).toContainText("Classic World3 Overview");
 });
 
 test("compare view renders metrics without a backend", async ({ page }) => {
@@ -111,7 +111,7 @@ test.describe("spanish localization", () => {
     await expect(page).toHaveTitle(/Simulador World3/);
     await expect(page.locator("nav.site-nav")).toContainText("Explorar");
     await expect(page.locator(".chart-view-toggle")).toContainText("Gráfico clásico único");
-    await expect(page.locator(".chart-panel__title")).toContainText("Vista clásica de World3");
+    await expect(page.locator("#view-explore .chart-panel__title")).toContainText("Vista clásica de World3");
   });
 
   test("uses spanish browser locale for content as well as chrome", async ({ page }) => {
