@@ -170,6 +170,8 @@
   "rescue.running": "Her başlangıç yılı için simülasyon çalışıyor…",
   "rescue.summary.none_hold": "Bu ayarlarla 2000-2090 arasındaki hiçbir başlangıç yılı çöküşten kaçınmıyor.",
   "rescue.summary.latest": "Çöküşten kaçınan son başlangıç yılı {year}.",
+  "rescue.summary.holds_until_baseline": "{year} yılına kadarki her başlangıç yılı tutuyor. Sonrasında temel senaryo zaten çöküşte; daha geç bir kurtarma toparlanabilir ama çöküşten kaçınamaz.",
+  "rescue.summary.latest_recovery": "Bir çöküşten sonra 2100'e kadar hâlâ toparlanan son başlangıç yılı {year}.",
   "rescue.summary.output_peak": "Temel senaryoda sanayi üretimi {year} yılında zirve yapıyor. Daha sonraki başlangıç yılları modelin kalibre edilmiş aralığının dışında.",
   "rescue.summary.collapse_start": "Temel senaryoda yaşam beklentisi {year} yılında 60'ın altına düşüyor: daha geç başlayan bir kurtarma çöküşün içinde başlar.",
   "rescue.chart.outside_range": "Kalibre edilmiş aralığın dışında",

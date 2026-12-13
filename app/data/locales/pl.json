@@ -170,6 +170,8 @@
   "rescue.running": "Trwa symulacja dla każdego roku rozpoczęcia…",
   "rescue.summary.none_hold": "Przy tych ustawieniach żaden rok rozpoczęcia między 2000 a 2090 nie zapobiega załamaniu.",
   "rescue.summary.latest": "Ostatni rok rozpoczęcia, który zapobiega załamaniu, to {year}.",
+  "rescue.summary.holds_until_baseline": "Każdy rok rozpoczęcia do {year} r. się utrzymuje. Potem przebieg bazowy jest już w trakcie załamania, więc późniejszy ratunek może się z niego podnieść, ale go nie uniknie.",
+  "rescue.summary.latest_recovery": "Ostatni rok rozpoczęcia, który do 2100 r. jeszcze odbija się po załamaniu, to {year}.",
   "rescue.summary.output_peak": "W przebiegu bazowym produkcja przemysłowa osiąga szczyt w {year} r. Późniejsze lata rozpoczęcia wykraczają poza skalibrowany zakres modelu.",
   "rescue.summary.collapse_start": "Bazowa oczekiwana długość życia spada poniżej 60 w {year} r.: późniejszy ratunek zaczyna się w trakcie załamania.",
   "rescue.chart.outside_range": "Poza skalibrowanym zakresem",

@@ -182,6 +182,8 @@
   "rescue.running": "Running a simulation for every start year…",
   "rescue.summary.none_hold": "No start year between 2000 and 2090 avoids collapse with these settings.",
   "rescue.summary.latest": "The latest start year that avoids collapse is {year}.",
+  "rescue.summary.holds_until_baseline": "Every start year up to {year} holds. After that the baseline is already in collapse, so a later rescue can recover from it but not avoid it.",
+  "rescue.summary.latest_recovery": "The latest start year that still recovers by 2100, after a collapse, is {year}.",
   "rescue.summary.output_peak": "In the baseline, industrial output peaks in {year}. Later start years are outside the model's calibrated range.",
   "rescue.summary.collapse_start": "Baseline life expectancy falls below 60 in {year}: a rescue starting later begins inside a collapse.",
   "rescue.chart.outside_range": "Outside calibrated range",

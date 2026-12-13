@@ -170,6 +170,8 @@
   "rescue.running": "正在為每個起始年份執行模擬…",
   "rescue.summary.none_hold": "在這些設定下，2000 至 2090 年間沒有任何起始年份能避免崩潰。",
   "rescue.summary.latest": "能避免崩潰的最晚起始年份是 {year} 年。",
+  "rescue.summary.holds_until_baseline": "{year} 年及之前的每個起始年份都能維持住。此後基準情境已處於崩潰之中，較晚的救援可以從中恢復，但無法避免。",
+  "rescue.summary.latest_recovery": "在崩潰之後仍能於 2100 年前恢復的最晚起始年份是 {year} 年。",
   "rescue.summary.output_peak": "在基準情境中，工業產出於 {year} 年達到峰值。之後的起始年份超出模型的校準範圍。",
   "rescue.summary.collapse_start": "基準情境的預期壽命在 {year} 年降至 60 歲以下：此後開始的救援是在崩潰之中開始的。",
   "rescue.chart.outside_range": "超出校準範圍",

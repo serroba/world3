@@ -172,6 +172,8 @@
   "rescue.running": "Szimuláció minden kezdőévre…",
   "rescue.summary.none_hold": "Ezekkel a beállításokkal egyetlen 2000 és 2090 közötti kezdőév sem kerüli el az összeomlást.",
   "rescue.summary.latest": "Az utolsó kezdőév, amely elkerüli az összeomlást: {year}.",
+  "rescue.summary.holds_until_baseline": "{year}-ig minden kezdőév kitart. Utána az alapfutás már összeomlásban van, így egy későbbi mentés helyreállhat belőle, de nem kerülheti el.",
+  "rescue.summary.latest_recovery": "Az utolsó kezdőév, amely 2100-ig egy összeomlás után még helyreáll: {year}.",
   "rescue.summary.output_peak": "Az alapfutásban az ipari termelés {year}-ben tetőzik. A későbbi kezdőévek kívül esnek a modell kalibrált tartományán.",
   "rescue.summary.collapse_start": "Az alapfutás várható élettartama {year}-ben 60 alá esik: a későbbi mentés már összeomlás közepén indul.",
   "rescue.chart.outside_range": "Kalibrált tartományon kívül",

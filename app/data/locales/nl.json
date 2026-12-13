@@ -170,6 +170,8 @@
   "rescue.running": "Simulatie voor elk startjaar loopt…",
   "rescue.summary.none_hold": "Met deze instellingen vermijdt geen enkel startjaar tussen 2000 en 2090 een ineenstorting.",
   "rescue.summary.latest": "Het laatste startjaar dat een ineenstorting vermijdt, is {year}.",
+  "rescue.summary.holds_until_baseline": "Elk startjaar tot en met {year} houdt stand. Daarna zit de basisrun al in een ineenstorting: een latere redding kan daarvan herstellen, maar haar niet vermijden.",
+  "rescue.summary.latest_recovery": "Het laatste startjaar dat tegen 2100 nog herstelt, na een ineenstorting, is {year}.",
   "rescue.summary.output_peak": "In de basisrun piekt de industriële productie in {year}. Latere startjaren vallen buiten het gekalibreerde bereik van het model.",
   "rescue.summary.collapse_start": "De levensverwachting in de basisrun zakt in {year} onder 60: een latere redding begint midden in een ineenstorting.",
   "rescue.chart.outside_range": "Buiten gekalibreerd bereik",

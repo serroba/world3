@@ -137,6 +137,24 @@ export function latestHoldingYear(results: Array<{ year: number; outcome: Rescue
   return latest;
 }
 
+/** The last year whose rescue ends above the threshold (holds or recovers), or null. */
+export function latestRecoveringYear(results: Array<{ year: number; outcome: RescueOutcome }>): number | null {
+  let latest: number | null = null;
+  for (const r of results) if (r.outcome !== "fails") latest = r.year;
+  return latest;
+}
+
+/**
+ * Which limit ends the "holds" range. A rescue cannot hold once the baseline
+ * is already below the threshold at the start year, so if the range runs up to
+ * the baseline's collapse, the baseline binds, not the rescue.
+ */
+export function holdingLimit(latestHolding: number | null, collapseStart: number | null): "baseline" | "rescue" | "none" {
+  if (latestHolding === null) return "none";
+  if (collapseStart !== null && latestHolding >= Math.floor(collapseStart)) return "baseline";
+  return "rescue";
+}
+
 /** Read settings from URL query parameters, falling back to the defaults. */
 export function parseRescueSettings(params: Record<string, string | undefined>): RescueSettings & { year: number | null } {
   const baseline: RescueBaseline = params.baseline === "recalibration-2023" ? "recalibration-2023" : RESCUE_DEFAULTS.baseline;
@@ -173,6 +191,8 @@ declare global {
       classifyRescue: typeof classifyRescue;
       findBaselineMarkers: typeof findBaselineMarkers;
       latestHoldingYear: typeof latestHoldingYear;
+      latestRecoveringYear: typeof latestRecoveringYear;
+      holdingLimit: typeof holdingLimit;
       parseRescueSettings: typeof parseRescueSettings;
       buildRescueHash: typeof buildRescueHash;
     };
@@ -190,6 +210,8 @@ if (typeof window !== "undefined") {
     classifyRescue,
     findBaselineMarkers,
     latestHoldingYear,
+    latestRecoveringYear,
+    holdingLimit,
     parseRescueSettings,
     buildRescueHash,
   };

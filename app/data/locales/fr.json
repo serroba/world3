@@ -170,6 +170,8 @@
   "rescue.running": "Simulation de chaque année de début…",
   "rescue.summary.none_hold": "Avec ces réglages, aucune année de début entre 2000 et 2090 n'évite l'effondrement.",
   "rescue.summary.latest": "La dernière année de début qui évite l'effondrement est {year}.",
+  "rescue.summary.holds_until_baseline": "Toutes les années de début jusqu'à {year} tiennent. Ensuite, le scénario de référence est déjà en effondrement : un sauvetage plus tardif peut s'en remettre, mais pas l'éviter.",
+  "rescue.summary.latest_recovery": "La dernière année de début qui se rétablit encore d'ici 2100, après un effondrement, est {year}.",
   "rescue.summary.output_peak": "Dans le scénario de référence, la production industrielle culmine en {year}. Les années de début ultérieures sont hors de la plage calibrée du modèle.",
   "rescue.summary.collapse_start": "L'espérance de vie de référence passe sous 60 ans en {year} : un sauvetage qui commence plus tard démarre en plein effondrement.",
   "rescue.chart.outside_range": "Hors plage calibrée",

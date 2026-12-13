@@ -170,6 +170,8 @@
   "rescue.running": "Simulation für jedes Startjahr läuft…",
   "rescue.summary.none_hold": "Mit diesen Einstellungen vermeidet kein Startjahr zwischen 2000 und 2090 den Zusammenbruch.",
   "rescue.summary.latest": "Das letzte Startjahr, das den Zusammenbruch vermeidet, ist {year}.",
+  "rescue.summary.holds_until_baseline": "Jedes Startjahr bis {year} hält. Danach steckt der Ausgangslauf schon im Zusammenbruch: Eine spätere Rettung kann sich davon erholen, ihn aber nicht vermeiden.",
+  "rescue.summary.latest_recovery": "Das letzte Startjahr, das sich bis 2100 nach einem Zusammenbruch noch erholt, ist {year}.",
   "rescue.summary.output_peak": "Im Ausgangslauf erreicht die Industrieproduktion {year} ihren Höhepunkt. Spätere Startjahre liegen außerhalb des kalibrierten Bereichs des Modells.",
   "rescue.summary.collapse_start": "Die Lebenserwartung im Ausgangslauf fällt {year} unter 60: Eine spätere Rettung beginnt mitten im Zusammenbruch.",
   "rescue.chart.outside_range": "Außerhalb des kalibrierten Bereichs",

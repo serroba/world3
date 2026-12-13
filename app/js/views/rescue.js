@@ -92,12 +92,17 @@ const RescueView = (() => {
   function renderSummary() {
     const el = document.getElementById("rescue-summary");
     const latest = RescueExplorer.latestHoldingYear(sweep.results);
+    const recovering = RescueExplorer.latestRecoveringYear(sweep.results);
     const { outputPeak, collapseStart } = sweep.markers;
+    const limit = RescueExplorer.holdingLimit(latest, collapseStart);
     const lines = [
-      latest === null
+      limit === "none"
         ? I18n.t("rescue.summary.none_hold")
-        : I18n.t("rescue.summary.latest", { year: latest }),
+        : I18n.t(limit === "baseline" ? "rescue.summary.holds_until_baseline" : "rescue.summary.latest", { year: latest }),
     ];
+    if (recovering !== null && (latest === null || recovering > latest)) {
+      lines.push(I18n.t("rescue.summary.latest_recovery", { year: recovering }));
+    }
     if (outputPeak !== null) lines.push(I18n.t("rescue.summary.output_peak", { year: Math.round(outputPeak) }));
     if (collapseStart !== null) lines.push(I18n.t("rescue.summary.collapse_start", { year: Math.floor(collapseStart) }));
     el.replaceChildren(...lines.map((text, i) => UI.el(i === 0 ? "strong" : "p", i === 0 ? "" : "text-muted", text)));

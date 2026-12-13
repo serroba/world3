@@ -170,6 +170,8 @@
   "rescue.running": "Ejecutando una simulación para cada año de inicio…",
   "rescue.summary.none_hold": "Con estos ajustes, ningún año de inicio entre 2000 y 2090 evita el colapso.",
   "rescue.summary.latest": "El último año de inicio que evita el colapso es {year}.",
+  "rescue.summary.holds_until_baseline": "Todos los años de inicio hasta {year} se sostienen. Después, el escenario base ya está en colapso, así que un rescate posterior puede recuperarse pero no evitarlo.",
+  "rescue.summary.latest_recovery": "El último año de inicio que aún se recupera antes de 2100, tras un colapso, es {year}.",
   "rescue.summary.output_peak": "En el escenario base, la producción industrial alcanza su pico en {year}. Los años de inicio posteriores quedan fuera del rango calibrado del modelo.",
   "rescue.summary.collapse_start": "La esperanza de vida base cae por debajo de 60 en {year}: un rescate que empiece después comienza dentro de un colapso.",
   "rescue.chart.outside_range": "Fuera del rango calibrado",

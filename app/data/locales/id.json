@@ -170,6 +170,8 @@
   "rescue.running": "Menjalankan simulasi untuk setiap tahun mulai…",
   "rescue.summary.none_hold": "Dengan pengaturan ini, tidak ada tahun mulai antara 2000 dan 2090 yang terhindar dari keruntuhan.",
   "rescue.summary.latest": "Tahun mulai terakhir yang terhindar dari keruntuhan adalah {year}.",
+  "rescue.summary.holds_until_baseline": "Setiap tahun mulai hingga {year} bertahan. Setelah itu skenario dasar sudah runtuh, jadi penyelamatan yang lebih akhir bisa pulih darinya tetapi tidak bisa menghindarinya.",
+  "rescue.summary.latest_recovery": "Tahun mulai terakhir yang masih pulih sebelum 2100, setelah keruntuhan, adalah {year}.",
   "rescue.summary.output_peak": "Dalam skenario dasar, produksi industri mencapai puncak pada {year}. Tahun mulai yang lebih akhir berada di luar rentang kalibrasi model.",
   "rescue.summary.collapse_start": "Harapan hidup dasar turun di bawah 60 pada {year}: penyelamatan yang dimulai lebih akhir dimulai di tengah keruntuhan.",
   "rescue.chart.outside_range": "Di luar rentang kalibrasi",

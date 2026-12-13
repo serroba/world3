@@ -170,6 +170,8 @@
   "rescue.running": "Đang chạy mô phỏng cho từng năm bắt đầu…",
   "rescue.summary.none_hold": "Với các thiết lập này, không năm bắt đầu nào từ 2000 đến 2090 tránh được sụp đổ.",
   "rescue.summary.latest": "Năm bắt đầu muộn nhất tránh được sụp đổ là {year}.",
+  "rescue.summary.holds_until_baseline": "Mọi năm bắt đầu đến {year} đều trụ vững. Sau đó kịch bản gốc đã ở trong sụp đổ, nên giải cứu muộn hơn có thể hồi phục nhưng không thể tránh được.",
+  "rescue.summary.latest_recovery": "Năm bắt đầu muộn nhất vẫn hồi phục trước năm 2100, sau một lần sụp đổ, là {year}.",
   "rescue.summary.output_peak": "Trong kịch bản gốc, sản lượng công nghiệp đạt đỉnh vào năm {year}. Các năm bắt đầu muộn hơn nằm ngoài phạm vi đã hiệu chỉnh của mô hình.",
   "rescue.summary.collapse_start": "Tuổi thọ của kịch bản gốc xuống dưới 60 vào năm {year}: giải cứu bắt đầu muộn hơn sẽ bắt đầu giữa lúc sụp đổ.",
   "rescue.chart.outside_range": "Ngoài phạm vi đã hiệu chỉnh",

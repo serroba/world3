@@ -170,6 +170,8 @@
   "rescue.running": "正在为每个起始年份运行模拟…",
   "rescue.summary.none_hold": "在这些设置下，2000 至 2090 年间没有任何起始年份能避免崩溃。",
   "rescue.summary.latest": "能避免崩溃的最晚起始年份是 {year} 年。",
+  "rescue.summary.holds_until_baseline": "{year} 年及之前的每个起始年份都能维持住。此后基准情景已处于崩溃之中，较晚的救援可以从中恢复，但无法避免。",
+  "rescue.summary.latest_recovery": "在崩溃之后仍能于 2100 年前恢复的最晚起始年份是 {year} 年。",
   "rescue.summary.output_peak": "在基准情景中，工业产出于 {year} 年达到峰值。之后的起始年份超出模型的校准范围。",
   "rescue.summary.collapse_start": "基准情景的预期寿命在 {year} 年降至 60 岁以下：此后开始的救援是在崩溃之中开始的。",
   "rescue.chart.outside_range": "超出校准范围",

@@ -170,6 +170,8 @@
   "rescue.running": "開始年ごとにシミュレーションを実行中…",
   "rescue.summary.none_hold": "この設定では、2000〜2090 年のどの開始年でも崩壊を避けられません。",
   "rescue.summary.latest": "崩壊を避けられる最後の開始年は {year} 年です。",
+  "rescue.summary.holds_until_baseline": "{year} 年までのすべての開始年で持ちこたえます。それ以降は基準シナリオがすでに崩壊中のため、遅い救済は崩壊から回復できても、避けることはできません。",
+  "rescue.summary.latest_recovery": "崩壊の後、2100 年までにまだ回復できる最後の開始年は {year} 年です。",
   "rescue.summary.output_peak": "基準シナリオでは工業生産が {year} 年にピークを迎えます。それ以降の開始年はモデルの較正範囲外です。",
   "rescue.summary.collapse_start": "基準シナリオの平均寿命は {year} 年に 60 歳を下回ります。それ以降に始まる救済は崩壊のさなかに始まります。",
   "rescue.chart.outside_range": "較正範囲外",

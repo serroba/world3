@@ -10,7 +10,9 @@ import {
   buildRescueRequest,
   classifyRescue,
   findBaselineMarkers,
+  holdingLimit,
   latestHoldingYear,
+  latestRecoveringYear,
   parseRescueSettings,
   RESCUE_DEFAULTS,
   RESCUE_PACKAGES,
@@ -51,9 +53,24 @@ describe("rescue explorer logic", () => {
     expect(findBaselineMarkers(time, [1, 2, 3, 4, 5], [70, 71, 72, 73, 74])).toEqual({ outputPeak: null, collapseStart: null });
   });
 
-  test("latest holding year", () => {
-    expect(latestHoldingYear([{ year: 2000, outcome: "holds" }, { year: 2001, outcome: "holds" }, { year: 2002, outcome: "fails" }])).toBe(2001);
+  test("latest holding and recovering years", () => {
+    const results = [
+      { year: 2000, outcome: "holds" },
+      { year: 2001, outcome: "holds" },
+      { year: 2002, outcome: "recovers_after_collapse" },
+      { year: 2003, outcome: "fails" },
+    ] as const;
+    expect(latestHoldingYear([...results])).toBe(2001);
+    expect(latestRecoveringYear([...results])).toBe(2002);
     expect(latestHoldingYear([{ year: 2000, outcome: "fails" }])).toBeNull();
+  });
+
+  test("says whether the baseline or the rescue ends the holding range", () => {
+    // Baseline below the threshold from 2034.6: holding up to 2034 is the most possible.
+    expect(holdingLimit(2034, 2034.6)).toBe("baseline");
+    expect(holdingLimit(2020, 2034.6)).toBe("rescue");
+    expect(holdingLimit(2020, null)).toBe("rescue");
+    expect(holdingLimit(null, 2034.6)).toBe("none");
   });
 
   test("settings round-trip through the share link and reject bad input", () => {
@@ -77,5 +94,7 @@ describe("rescue explorer on the real model", () => {
     };
     expect(await judge(2034)).toBe("holds");
     expect(await judge(2035)).toBe("recovers_after_collapse");
+    // So the baseline, not the rescue, ends the holding range.
+    expect(holdingLimit(2034, markers.collapseStart)).toBe("baseline");
   });
 });
