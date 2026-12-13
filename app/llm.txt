@@ -50,7 +50,7 @@ Example — custom scenario (no diverge):
 | optimistic-technology | Technology halves pollution and doubles resource efficiency |
 | population-stability | Desired family size drops, population stabilizes earlier |
 | comprehensive-policy | Combined technology + population + agriculture improvements |
-| recalibration-2023 | Nebel et al. 2023 — constants fitted to 1970–2020 data |
+| recalibration-2023 | Nebel et al. 2023 — constants fitted to 1970–2020 data (approximate: fitted in PyWorld3-03, which has a technology sector this engine lacks) |
 
 ## Translating questions to constants
 

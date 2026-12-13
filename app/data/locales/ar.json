@@ -316,7 +316,7 @@
   "compare.diverge_or": "أو",
   "compare.diverge_clear": "مسح",
   "preset.recalibration-2023.name": "إعادة المعايرة 2023",
-  "preset.recalibration-2023.description": "إعادة معايرة Nebel et al. 2023 — ثوابت مطابقة للبيانات التجريبية 1970–2020.",
+  "preset.recalibration-2023.description": "إعادة معايرة Nebel et al. 2023 — ثوابت مطابقة للبيانات التجريبية 1970–2020. تقريبية هنا: جرت معايرتها في PyWorld3-03 الذي يتضمن قطاع تقنية يفتقر إليه هذا المحرّك.",
   "compare.year_placeholder": "سنة",
   "chart.annotation.now": "الآن",
   "chart.annotation.policy": "سياسة",

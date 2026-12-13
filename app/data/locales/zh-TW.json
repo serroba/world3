@@ -316,7 +316,7 @@
   "compare.diverge_or": "或",
   "compare.diverge_clear": "清除",
   "preset.recalibration-2023.name": "2023年重新校準",
-  "preset.recalibration-2023.description": "Nebel et al. 2023 重新校準 — 常數擬合至1970–2020年實證資料。",
+  "preset.recalibration-2023.description": "Nebel et al. 2023 重新校準 — 常數擬合至1970–2020年實證資料。此處為近似:該校準是在 PyWorld3-03 中擬合的,它有本引擎所缺少的技術部門。",
   "compare.year_placeholder": "年份",
   "chart.annotation.now": "現在",
   "chart.annotation.policy": "政策",

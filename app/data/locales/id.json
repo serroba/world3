@@ -316,7 +316,7 @@
   "compare.diverge_or": "atau",
   "compare.diverge_clear": "Hapus",
   "preset.recalibration-2023.name": "Kalibrasi Ulang 2023",
-  "preset.recalibration-2023.description": "Kalibrasi ulang Nebel et al. 2023 — konstanta disesuaikan dengan data empiris 1970–2020.",
+  "preset.recalibration-2023.description": "Kalibrasi ulang Nebel et al. 2023 — konstanta disesuaikan dengan data empiris 1970–2020. Di sini hanya perkiraan: disesuaikan di PyWorld3-03, yang memiliki sektor teknologi yang tidak dimiliki mesin ini.",
   "compare.year_placeholder": "Tahun",
   "chart.annotation.now": "Sekarang",
   "chart.annotation.policy": "Kebijakan",

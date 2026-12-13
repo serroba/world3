@@ -33,8 +33,11 @@ const ExploreView = (() => {
   function annotationOptsForPreset(presetName) {
     const preset = State.presets.find((p) => p.name === presetName);
     if (!preset) return {};
-    const keys = Object.keys(preset.constants || {});
-    if (keys.some((k) => POLICY_SWITCH_KEYS.has(k))) {
+    const constants = preset.constants || {};
+    // A "*2" value equal to its "*1" pair is not a policy change (e.g. recalibration-2023).
+    const switches = Object.keys(constants).filter((k) => POLICY_SWITCH_KEYS.has(k)
+      && !(k.endsWith("2") && constants[`${k.slice(0, -1)}1`] === constants[k]));
+    if (switches.length > 0) {
       return { policyYear: 1975 };
     }
     return {};

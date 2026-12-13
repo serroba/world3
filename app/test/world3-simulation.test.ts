@@ -314,6 +314,24 @@ describe("World3 coupled simulation", () => {
     }
   });
 
+  test("recalibration-2023 does not depend on the policy year", () => {
+    // The recalibrated paired constants (alic, pptd, ppgf) are set on both sides,
+    // so they hold after pyear instead of reverting to the defaults.
+    const preset = ModelData.presets.find((p) => p.name === "recalibration-2023")!;
+    const run = (pyear: number) =>
+      simulateWorld3({
+        yearMax: 2100,
+        pyear,
+        constants: { ...ModelData.constantDefaults, ...preset.constants },
+        rawTables: tables,
+      });
+    const reference = run(1975);
+    const later = run(2050);
+    for (const [name, series] of Object.entries(reference.series)) {
+      expect(later.series[name as World3VariableKey]!.values, name).toEqual(series.values);
+    }
+  });
+
   test("divergeYear leaves every output series identical through the intervention year (issue #226)", () => {
     const divergeYear = 2026;
     const intervention = {

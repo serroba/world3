@@ -203,7 +203,7 @@ All model state (stocks, integrators) carries over naturally at the transition p
 | `optimistic-technology` | Technology halves pollution, doubles resource efficiency |
 | `population-stability` | Desired family size drops, population stabilizes |
 | `comprehensive-policy` | Combined technology + population + agriculture improvements |
-| `recalibration-2023` | Nebel et al. 2023 constants fitted to 1970-2020 empirical data |
+| `recalibration-2023` | Nebel et al. 2023 constants fitted to 1970-2020 empirical data (approximate: fitted in PyWorld3-03, which has a technology sector this engine lacks) |
 
 ## API Reference
 
