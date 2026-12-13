@@ -2,7 +2,7 @@ import type { SimulationRequest } from "./simulation-contracts.js";
 
 export type ScenarioControlKey = keyof Pick<
   SimulationRequest,
-  "year_min" | "year_max" | "dt" | "pyear" | "iphst"
+  "year_min" | "year_max" | "dt" | "pyear" | "iphst" | "diverge_year"
 >;
 
 export type ScenarioControlDefinition = {
@@ -48,6 +48,16 @@ export const WORLD3_SCENARIO_CONTROL_REGISTRY: ReadonlyArray<ScenarioControlDefi
     unit: "year",
     defaultValue: 1940,
     constraints: [1800, 2300],
+  },
+  {
+    // Fixed-baseline intervention: every edited constant only takes effect
+    // after this year, so history up to it matches the standard run exactly.
+    // The default (1900, the first simulated year) means "no divergence".
+    key: "diverge_year",
+    fullName: "Intervention year (standard history kept until)",
+    unit: "year",
+    defaultValue: 1900,
+    constraints: [1900, 2300],
   },
 ] as const;
 

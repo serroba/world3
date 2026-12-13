@@ -27,6 +27,7 @@ const ExploreView = (() => {
     "icor2", "nruf2", "lyf2", "ppgf2", "alai2", "pptd2",
     "alic2", "alsc2", "scor2", "fioac2",
     "dcfsn", "pet", "zpgt",
+    "fcaortm", "llmytm",
   ]);
 
   function annotationOptsForPreset(presetName) {

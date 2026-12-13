@@ -289,6 +289,12 @@ const AdvancedView = (() => {
   // Accordion builder
   // ---------------------------------------------------------------------------
 
+  /** Extra explanations for controls whose semantics are easy to misread (issue #226). */
+  const CONTROL_HINT_KEYS = {
+    pyear: "advanced.control_hint.pyear",
+    diverge_year: "advanced.control_hint.diverge_year",
+  };
+
   function buildAccordions(container) {
     container.innerHTML = "";
 
@@ -318,6 +324,11 @@ const AdvancedView = (() => {
 
       const desc = UI.el("div", "input-desc", `${name} — default: ${defaultVal}`);
       group.appendChild(desc);
+
+      const hintKey = CONTROL_HINT_KEYS[name];
+      if (hintKey) {
+        group.appendChild(UI.el("div", "input-desc input-desc--hint", I18n.t(hintKey)));
+      }
 
       const row = UI.el("div", "input-row");
       const input = document.createElement("input");
@@ -596,6 +607,7 @@ const AdvancedView = (() => {
     }
 
     const editedLabel = I18n.t("nav.advanced");
+    const annotationOpts = { divergeYear: editedControls.diverge_year };
 
     const isCombined = currentViewMode === VIEW_MODES.combined;
 
@@ -605,16 +617,16 @@ const AdvancedView = (() => {
       if (baseline) {
         const baselineLabel = I18n.labelForPreset("standard-run", "Standard run");
         if (isCombined) {
-          Charts.renderNormalizedCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel);
+          Charts.renderNormalizedCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel, annotationOpts);
         } else {
-          Charts.renderCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel);
+          Charts.renderCompare(canvas, baseline, result, group.vars, baselineLabel, editedLabel, annotationOpts);
         }
         return;
       }
       if (isCombined) {
-        Charts.renderNormalized(canvas, result.time, result.series, group.vars);
+        Charts.renderNormalized(canvas, result.time, result.series, group.vars, annotationOpts);
       } else {
-        Charts.renderSingle(canvas, result.time, result.series, group.vars);
+        Charts.renderSingle(canvas, result.time, result.series, group.vars, annotationOpts);
       }
     });
   }

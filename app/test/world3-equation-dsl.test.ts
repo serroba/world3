@@ -64,7 +64,7 @@ describe("World3 stock equation DSL", () => {
       expect.objectContaining({
         kind: "derived-equation",
         key: "fcaor",
-        inputs: ["nrfr"],
+        inputs: ["nrfr", "fcaortm"],
       }),
     ]);
   });
@@ -216,7 +216,7 @@ describe("World3 stock equation DSL", () => {
 
     expect(WORLD3_CROSS_SECTOR_RESOURCE_EQUATIONS).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ kind: "derived-equation", key: "nrur", inputs: ["pop"] }),
+        expect.objectContaining({ kind: "derived-equation", key: "nrur", inputs: ["pop", "nr"] }),
       ]),
     );
 

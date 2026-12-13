@@ -151,6 +151,7 @@ describe("charts", () => {
       "icor2", "nruf2", "lyf2", "ppgf2", "alai2", "pptd2",
       "alic2", "alsc2", "scor2", "fioac2",
       "dcfsn", "pet", "zpgt",
+      "fcaortm", "llmytm",
     ]);
 
     function hasPolicySwitch(constants: Record<string, unknown>): boolean {
@@ -172,6 +173,12 @@ describe("charts", () => {
     test("population-stability has policy-switch constants", async () => {
       const { ModelData } = await import("../ts/core/model-data.ts");
       const preset = ModelData.presets.find((p: { name: string }) => p.name === "population-stability");
+      expect(hasPolicySwitch(preset!.constants)).toBe(true);
+    });
+
+    test("bau-technology has policy-switch constants", async () => {
+      const { ModelData } = await import("../ts/core/model-data.ts");
+      const preset = ModelData.presets.find((p: { name: string }) => p.name === "bau-technology");
       expect(hasPolicySwitch(preset!.constants)).toBe(true);
     });
 
