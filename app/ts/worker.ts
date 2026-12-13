@@ -223,7 +223,7 @@ export function validateConstantMap(value: unknown, fieldName: string): Constant
       throw new Error(`"${fieldName}.${k}" must be a number`);
     }
   }
-  return value as ConstantMap;
+  return value;
 }
 
 /** Parse a JSON body into a SimulationRequest, omitting undefined keys. */

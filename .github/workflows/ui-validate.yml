@@ -23,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "npm"
           cache-dependency-path: app/package-lock.json
 
@@ -48,7 +48,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "npm"
           cache-dependency-path: app/package-lock.json
 
@@ -75,7 +75,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "npm"
           cache-dependency-path: app/package-lock.json
 
@@ -96,7 +96,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "npm"
           cache-dependency-path: app/package-lock.json
 
@@ -113,7 +113,7 @@ jobs:
 
       - name: Lint JavaScript
         working-directory: app
-        run: npx --yes eslint@latest js/
+        run: npm run lint:js
 
       - name: Lint core TypeScript (strict)
         working-directory: app
