@@ -265,8 +265,9 @@ export function resolveApiRequest(body: Record<string, unknown>): SimulationRequ
       const presetInfo = ModelData.presets.find((p) => p.name === body.preset);
       // "after" constants = preset constants + user overrides
       simRequest.constants = { ...presetInfo?.constants, ...req.constants };
-      // "before" constants = preset constants (or explicit base_constants)
-      if (req.base_constants !== undefined) {
+      // "before" constants = preset constants (or explicit base_constants).
+      // Check the raw body: parseSimulationRequest fills in an empty map.
+      if (body.base_constants !== undefined && req.base_constants !== undefined) {
         simRequest.base_constants = req.base_constants;
       } else {
         simRequest.base_constants = presetInfo?.constants ?? {};

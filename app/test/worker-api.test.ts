@@ -372,4 +372,15 @@ describe("Worker API: /api/presets", () => {
     const parsed = JSON.parse(json);
     expect(parsed.presets.length).toBe(8);
   });
+
+  test("preset plus diverge_year runs the preset before the diverge year", () => {
+    const req = resolveApiRequest({ preset: "doubled-resources", diverge_year: 2030, constants: { dcfsn: 2 } });
+    expect(req.base_constants).toEqual({ nri: 2000000000000.0 });
+    expect(req.constants).toEqual({ nri: 2000000000000.0, dcfsn: 2 });
+  });
+
+  test("explicit base_constants still win over the preset", () => {
+    const req = resolveApiRequest({ preset: "doubled-resources", diverge_year: 2030, base_constants: {} });
+    expect(req.base_constants).toEqual({});
+  });
 });
