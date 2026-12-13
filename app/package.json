@@ -17,12 +17,12 @@
     "typecheck:cli": "tsc -p tsconfig.cli.json --noEmit",
     "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
     "lint:locales": "node scripts/check-locales.js",
-    "lint:app": "oxlint ts/*.ts",
+    "lint:app": "oxlint --deny-warnings ts/*.ts",
     "prelint:app": "npm run sync:core",
-    "lint:core": "oxlint ts/core/*.ts",
+    "lint:core": "oxlint --deny-warnings ts/core/*.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "lint:js": "oxlint js/*.js js/views/*.js"
+    "lint:js": "oxlint --deny-warnings js/*.js js/views/*.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

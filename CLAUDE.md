@@ -59,7 +59,7 @@ npm run build        # sync core + compile TS
 npm run typecheck    # all 3 tsconfig variants
 npx vitest run       # ~290 unit tests
 npm run test:e2e     # Playwright E2E
-npm run lint:core    # Oxlint, type-aware (also lint:app, lint:js)
+npm run lint:core    # Oxlint, type-aware; warnings fail (also lint:app, lint:js)
 ```
 
 ## i18n
@@ -76,4 +76,5 @@ npm run lint:core    # Oxlint, type-aware (also lint:app, lint:js)
 - Never use Python tooling — this is a pure TS/JS project
 - Don't add `app/js/core/` or `app/ts/core/` to git — they're generated
 - Don't use `app/static/` paths — the directory was flattened to `app/`
+- Don't use `!` non-null assertions on series buffers: use `readAt(buffer, index)` from `runtime-primitives.ts`, which throws on a bad index instead of producing NaN
 - Lint with Oxlint, not ESLint: typescript-eslint does not support TypeScript 7. Lint scripts pass file globs because Oxlint skips gitignored folders such as `ts/core/`

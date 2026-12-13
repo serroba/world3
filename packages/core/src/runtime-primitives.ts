@@ -22,6 +22,19 @@ export function createSeriesBuffer(length: number): Float64Array {
   return new Float64Array(length);
 }
 
+/**
+ * Read one value from a series buffer. Throws instead of returning
+ * `undefined` (which would silently turn into NaN) when the index is outside
+ * the buffer, so an off-by-one in an equation fails loudly.
+ */
+export function readAt(buffer: ArrayLike<number>, index: number): number {
+  const value = buffer[index];
+  if (value === undefined) {
+    throw new RangeError(`Series index ${String(index)} is outside 0..${String(buffer.length - 1)}`);
+  }
+  return value;
+}
+
 export class Smooth {
   private readonly dt: number;
 
@@ -37,7 +50,7 @@ export class Smooth {
 
   step(k: number, delay: number): number {
     if (k === 0) {
-      this.out[k] = this.input[k]!;
+      this.out[k] = readAt(this.input, k);
       return this.out[k];
     }
 

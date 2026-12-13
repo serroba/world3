@@ -9,7 +9,7 @@
 
 import type { ConstantMap, SimulationResult } from "./simulation-contracts.js";
 import type { World3ConstantKey } from "./world3-keys.js";
-import { createTimeGrid, createSeriesBuffer, Smooth, Delay3, Dlinf3 } from "./runtime-primitives.js";
+import { createTimeGrid, createSeriesBuffer, readAt, Smooth, Delay3, Dlinf3 } from "./runtime-primitives.js";
 import { type LookupInterpolator, type RawLookupTable, createLookupLibrary } from "./world3-tables.js";
 import {
   advanceStateStocks,
@@ -301,9 +301,9 @@ export function simulateWorld3(options: World3SimulationOptions): SimulationResu
 
   // Core computation for one timestep
   function computeStep(k: number): void {
-    const t = time[k]!;
+    const t = readAt(time, k);
     // When divergeYear is set, use baseConstants before the diverge point
-    const c = (baseConstants && t <= divergeYear!) ? baseConstants : constants;
+    const c = (baseConstants && divergeYear !== undefined && t <= divergeYear) ? baseConstants : constants;
     advanceStateStocks(k, dt, buffers, c);
     const populationLeading = computePopulationLeadingStep(
       k,

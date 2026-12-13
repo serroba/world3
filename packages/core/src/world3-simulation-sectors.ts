@@ -11,10 +11,11 @@ import {
   type World3ExecutionPhase,
   type World3StateStockEquation,
   type World3StockEquationContext,
+  requireWorld3Integrators,
   requireWorld3RuntimeValue,
   runWorld3ExecutionPhase,
 } from "./world3-equation-dsl.js";
-import type { Smooth, Delay3, Dlinf3 } from "./runtime-primitives.js";
+import { readAt, type Smooth, type Delay3, type Dlinf3 } from "./runtime-primitives.js";
 import type {
   World3AuxiliaryKey,
   World3FlowKey,
@@ -194,78 +195,78 @@ export const WORLD3_STATE_STOCK_EQUATIONS = [
     initialConstant: "p1i",
     inputs: ["b", "d1", "mat1"],
     next: ({ k, dt, buffers }) =>
-      buffers.p1[k - 1]! + dt * (buffers.b[k - 1]! - buffers.d1[k - 1]! - buffers.mat1[k - 1]!),
+      readAt(buffers.p1, k - 1) + dt * (readAt(buffers.b, k - 1) - readAt(buffers.d1, k - 1) - readAt(buffers.mat1, k - 1)),
   }),
   defineStateStock({
     key: "p2",
     initialConstant: "p2i",
     inputs: ["mat1", "d2", "mat2"],
     next: ({ k, dt, buffers }) =>
-      buffers.p2[k - 1]! +
-      dt * (buffers.mat1[k - 1]! - buffers.d2[k - 1]! - buffers.mat2[k - 1]!),
+      readAt(buffers.p2, k - 1) +
+      dt * (readAt(buffers.mat1, k - 1) - readAt(buffers.d2, k - 1) - readAt(buffers.mat2, k - 1)),
   }),
   defineStateStock({
     key: "p3",
     initialConstant: "p3i",
     inputs: ["mat2", "d3", "mat3"],
     next: ({ k, dt, buffers }) =>
-      buffers.p3[k - 1]! +
-      dt * (buffers.mat2[k - 1]! - buffers.d3[k - 1]! - buffers.mat3[k - 1]!),
+      readAt(buffers.p3, k - 1) +
+      dt * (readAt(buffers.mat2, k - 1) - readAt(buffers.d3, k - 1) - readAt(buffers.mat3, k - 1)),
   }),
   defineStateStock({
     key: "p4",
     initialConstant: "p4i",
     inputs: ["mat3", "d4"],
     next: ({ k, dt, buffers }) =>
-      buffers.p4[k - 1]! + dt * (buffers.mat3[k - 1]! - buffers.d4[k - 1]!),
+      readAt(buffers.p4, k - 1) + dt * (readAt(buffers.mat3, k - 1) - readAt(buffers.d4, k - 1)),
   }),
   defineStateStock({
     key: "ic",
     initialConstant: "ici",
     inputs: ["icir", "icdr"],
     next: ({ k, dt, buffers }) =>
-      buffers.ic[k - 1]! + dt * (buffers.icir[k - 1]! - buffers.icdr[k - 1]!),
+      readAt(buffers.ic, k - 1) + dt * (readAt(buffers.icir, k - 1) - readAt(buffers.icdr, k - 1)),
   }),
   defineStateStock({
     key: "sc",
     initialConstant: "sci",
     inputs: ["scir", "scdr"],
     next: ({ k, dt, buffers }) =>
-      buffers.sc[k - 1]! + dt * (buffers.scir[k - 1]! - buffers.scdr[k - 1]!),
+      readAt(buffers.sc, k - 1) + dt * (readAt(buffers.scir, k - 1) - readAt(buffers.scdr, k - 1)),
   }),
   defineStateStock({
     key: "al",
     initialConstant: "ali",
     inputs: ["ldr", "ler", "lrui"],
     next: ({ k, dt, buffers }) =>
-      buffers.al[k - 1]! +
-      dt * (buffers.ldr[k - 1]! - buffers.ler[k - 1]! - buffers.lrui[k - 1]!),
+      readAt(buffers.al, k - 1) +
+      dt * (readAt(buffers.ldr, k - 1) - readAt(buffers.ler, k - 1) - readAt(buffers.lrui, k - 1)),
   }),
   defineStateStock({
     key: "pal",
     initialConstant: "pali",
     inputs: ["ldr"],
-    next: ({ k, dt, buffers }) => buffers.pal[k - 1]! - dt * buffers.ldr[k - 1]!,
+    next: ({ k, dt, buffers }) => readAt(buffers.pal, k - 1) - dt * readAt(buffers.ldr, k - 1),
   }),
   defineStateStock({
     key: "uil",
     initialConstant: "uili",
     inputs: ["lrui"],
-    next: ({ k, dt, buffers }) => buffers.uil[k - 1]! + dt * buffers.lrui[k - 1]!,
+    next: ({ k, dt, buffers }) => readAt(buffers.uil, k - 1) + dt * readAt(buffers.lrui, k - 1),
   }),
   defineStateStock({
     key: "lfert",
     initialConstant: "lferti",
     inputs: ["lfr", "lfd"],
     next: ({ k, dt, buffers }) =>
-      buffers.lfert[k - 1]! + dt * (buffers.lfr[k - 1]! - buffers.lfd[k - 1]!),
+      readAt(buffers.lfert, k - 1) + dt * (readAt(buffers.lfr, k - 1) - readAt(buffers.lfd, k - 1)),
   }),
   defineStateStock({
     key: "ppol",
     initialConstant: "ppoli",
     inputs: ["ppapr", "ppasr"],
     next: ({ k, dt, buffers }) =>
-      buffers.ppol[k - 1]! + dt * (buffers.ppapr[k - 1]! - buffers.ppasr[k - 1]!),
+      readAt(buffers.ppol, k - 1) + dt * (readAt(buffers.ppapr, k - 1) - readAt(buffers.ppasr, k - 1)),
   }),
   defineStateStock({
     key: "nr",
@@ -274,7 +275,7 @@ export const WORLD3_STATE_STOCK_EQUATIONS = [
     // Floored at zero: with Euler integration a single step of dt * NRUR can
     // exceed the remaining stock when depletion is fast, which would otherwise
     // leave NR (and NRFR) permanently negative.
-    next: ({ k, dt, buffers }) => Math.max(0, buffers.nr[k - 1]! - dt * buffers.nrur[k - 1]!),
+    next: ({ k, dt, buffers }) => Math.max(0, readAt(buffers.nr, k - 1) - dt * readAt(buffers.nrur, k - 1)),
   }),
 ] as const satisfies readonly World3StateStockEquation[];
 
@@ -283,7 +284,7 @@ export const WORLD3_DERIVED_STOCK_EQUATIONS = [
     key: "pop",
     inputs: ["p1", "p2", "p3", "p4"],
     compute: ({ k, buffers }) =>
-      buffers.p1[k]! + buffers.p2[k]! + buffers.p3[k]! + buffers.p4[k]!,
+      readAt(buffers.p1, k) + readAt(buffers.p2, k) + readAt(buffers.p3, k) + readAt(buffers.p4, k),
   }),
 ] as const satisfies readonly World3DerivedStockEquation[];
 
@@ -291,7 +292,7 @@ export const WORLD3_RESOURCE_DERIVED_EQUATIONS = [
   defineDerivedEquation({
     key: "nrfr",
     inputs: ["nr", "nri"],
-    compute: ({ k, buffers, constants }) => buffers.nr[k]! / constants.nri,
+    compute: ({ k, buffers, constants }) => readAt(buffers.nr, k) / constants.nri,
   }),
   defineDerivedEquation({
     key: "fcaor",
@@ -300,7 +301,7 @@ export const WORLD3_RESOURCE_DERIVED_EQUATIONS = [
     // FCAOR2T == FCAOR1T; World3-03 keeps distinct tables with FCAORTM = 4000.
     // Either way the standard run never uses the "resource technology" table.
     compute: ({ k, t, buffers, constants, lookups }) =>
-      clip(lookups.FCAOR2(buffers.nrfr[k]!), lookups.FCAOR1(buffers.nrfr[k]!), t, constants.fcaortm),
+      clip(lookups.FCAOR2(readAt(buffers.nrfr, k)), lookups.FCAOR1(readAt(buffers.nrfr, k)), t, constants.fcaortm),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -308,57 +309,57 @@ export const WORLD3_POPULATION_FLOW_EQUATIONS = [
   defineDerivedEquation({
     key: "m1",
     inputs: ["le"],
-    compute: ({ k, buffers, lookups }) => lookups.M1(buffers.le[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.M1(readAt(buffers.le, k)),
   }),
   defineDerivedEquation({
     key: "m2",
     inputs: ["le"],
-    compute: ({ k, buffers, lookups }) => lookups.M2(buffers.le[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.M2(readAt(buffers.le, k)),
   }),
   defineDerivedEquation({
     key: "m3",
     inputs: ["le"],
-    compute: ({ k, buffers, lookups }) => lookups.M3(buffers.le[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.M3(readAt(buffers.le, k)),
   }),
   defineDerivedEquation({
     key: "m4",
     inputs: ["le"],
-    compute: ({ k, buffers, lookups }) => lookups.M4(buffers.le[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.M4(readAt(buffers.le, k)),
   }),
   defineDerivedEquation({
     key: "mat1",
     inputs: ["p1", "m1"],
-    compute: ({ k, buffers }) => buffers.p1[k]! * (1 - buffers.m1[k]!) / 15,
+    compute: ({ k, buffers }) => readAt(buffers.p1, k) * (1 - readAt(buffers.m1, k)) / 15,
   }),
   defineDerivedEquation({
     key: "mat2",
     inputs: ["p2", "m2"],
-    compute: ({ k, buffers }) => buffers.p2[k]! * (1 - buffers.m2[k]!) / 30,
+    compute: ({ k, buffers }) => readAt(buffers.p2, k) * (1 - readAt(buffers.m2, k)) / 30,
   }),
   defineDerivedEquation({
     key: "mat3",
     inputs: ["p3", "m3"],
-    compute: ({ k, buffers }) => buffers.p3[k]! * (1 - buffers.m3[k]!) / 20,
+    compute: ({ k, buffers }) => readAt(buffers.p3, k) * (1 - readAt(buffers.m3, k)) / 20,
   }),
   defineDerivedEquation({
     key: "d1",
     inputs: ["p1", "m1"],
-    compute: ({ k, buffers }) => buffers.p1[k]! * buffers.m1[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.p1, k) * readAt(buffers.m1, k),
   }),
   defineDerivedEquation({
     key: "d2",
     inputs: ["p2", "m2"],
-    compute: ({ k, buffers }) => buffers.p2[k]! * buffers.m2[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.p2, k) * readAt(buffers.m2, k),
   }),
   defineDerivedEquation({
     key: "d3",
     inputs: ["p3", "m3"],
-    compute: ({ k, buffers }) => buffers.p3[k]! * buffers.m3[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.p3, k) * readAt(buffers.m3, k),
   }),
   defineDerivedEquation({
     key: "d4",
     inputs: ["p4", "m4"],
-    compute: ({ k, buffers }) => buffers.p4[k]! * buffers.m4[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.p4, k) * readAt(buffers.m4, k),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -373,7 +374,7 @@ export const WORLD3_CAPITAL_LEADING_EQUATIONS = [
     key: "lf",
     inputs: ["p2", "p3", "lfpf"],
     compute: ({ k, buffers, constants }) =>
-      (buffers.p2[k]! + buffers.p3[k]!) * constants.lfpf,
+      (readAt(buffers.p2, k) + readAt(buffers.p3, k)) * constants.lfpf,
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -382,32 +383,32 @@ export const WORLD3_CAPITAL_FLOW_EQUATIONS = [
     key: "icdr",
     inputs: ["ic", "alic1", "alic2"],
     compute: ({ k, t, buffers, constants, policyYear }) =>
-      buffers.ic[k]! / clip(constants.alic2, constants.alic1, t, policyYear),
+      readAt(buffers.ic, k) / clip(constants.alic2, constants.alic1, t, policyYear),
   }),
   defineDerivedEquation({
     key: "scdr",
     inputs: ["sc", "alsc1", "alsc2"],
     compute: ({ k, t, buffers, constants, policyYear }) =>
-      buffers.sc[k]! / clip(constants.alsc2, constants.alsc1, t, policyYear),
+      readAt(buffers.sc, k) / clip(constants.alsc2, constants.alsc1, t, policyYear),
   }),
   defineDerivedEquation({
     key: "so",
     inputs: ["sc", "cuf", "scor1", "scor2"],
     compute: ({ k, t, buffers, constants, policyYear }) => {
       const scor = clip(constants.scor2, constants.scor1, t, policyYear);
-      return buffers.sc[k]! * buffers.cuf[k]! / scor;
+      return readAt(buffers.sc, k) * readAt(buffers.cuf, k) / scor;
     },
   }),
   defineDerivedEquation({
     key: "sopc",
     inputs: ["so", "pop"],
-    compute: ({ k, buffers }) => buffers.so[k]! / buffers.pop[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.so, k) / readAt(buffers.pop, k),
   }),
   defineDerivedEquation({
     key: "pjss",
     inputs: ["sc", "sopc"],
     compute: ({ k, buffers, lookups }) =>
-      buffers.sc[k]! * lookups.JPSCU(buffers.sopc[k]!),
+      readAt(buffers.sc, k) * lookups.JPSCU(readAt(buffers.sopc, k)),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -417,7 +418,7 @@ export const WORLD3_CAPITAL_ALLOCATION_EQUATIONS = [
     inputs: ["iopc", "iopcd", "fioac1", "fioac2"],
     compute: ({ k, t, buffers, constants, lookups }) =>
       clip(
-        lookups.FIOACV(buffers.iopc[k]! / constants.iopcd),
+        lookups.FIOACV(readAt(buffers.iopc, k) / constants.iopcd),
         clip(constants.fioac2, constants.fioac1, t, constants.iet),
         t,
         constants.iet,
@@ -428,14 +429,14 @@ export const WORLD3_CAPITAL_ALLOCATION_EQUATIONS = [
     inputs: ["sopc"],
     compute: ({ k, t, buffers, lookups, policyYear }) => {
       const isopc = clip(
-        lookups.ISOPC2(buffers.iopc[k]!),
-        lookups.ISOPC1(buffers.iopc[k]!),
+        lookups.ISOPC2(readAt(buffers.iopc, k)),
+        lookups.ISOPC1(readAt(buffers.iopc, k)),
         t,
         policyYear,
       );
       return clip(
-        lookups.FIOAS2(buffers.sopc[k]! / isopc),
-        lookups.FIOAS1(buffers.sopc[k]! / isopc),
+        lookups.FIOAS2(readAt(buffers.sopc, k) / isopc),
+        lookups.FIOAS1(readAt(buffers.sopc, k) / isopc),
         t,
         policyYear,
       );
@@ -444,7 +445,7 @@ export const WORLD3_CAPITAL_ALLOCATION_EQUATIONS = [
   defineDerivedEquation({
     key: "scir",
     inputs: ["io", "fioas"],
-    compute: ({ k, buffers }) => buffers.io[k]! * buffers.fioas[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.io, k) * readAt(buffers.fioas, k),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -453,12 +454,12 @@ export const WORLD3_CAPITAL_INVESTMENT_EQUATIONS = [
     key: "fioai",
     inputs: ["fioaa", "fioas", "fioac"],
     compute: ({ k, buffers }) =>
-      1 - buffers.fioaa[k]! - buffers.fioas[k]! - buffers.fioac[k]!,
+      1 - readAt(buffers.fioaa, k) - readAt(buffers.fioas, k) - readAt(buffers.fioac, k),
   }),
   defineDerivedEquation({
     key: "icir",
     inputs: ["io", "fioai"],
-    compute: ({ k, buffers }) => buffers.io[k]! * buffers.fioai[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.io, k) * readAt(buffers.fioai, k),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -466,28 +467,28 @@ export const WORLD3_POPULATION_BIRTH_EQUATIONS = [
   defineDerivedEquation({
     key: "mtf",
     inputs: ["le", "mtfn"],
-    compute: ({ k, buffers, constants, lookups }) => constants.mtfn * lookups.FM(buffers.le[k]!),
+    compute: ({ k, buffers, constants, lookups }) => constants.mtfn * lookups.FM(readAt(buffers.le, k)),
   }),
   defineDerivedEquation({
     key: "fcapc",
     inputs: ["mtf", "dtf", "sopc"],
     compute: ({ k, buffers, lookups }) =>
-      lookups.FSAFC(buffers.mtf[k]! / buffers.dtf[k]! - 1) * buffers.sopc[k]!,
+      lookups.FSAFC(readAt(buffers.mtf, k) / readAt(buffers.dtf, k) - 1) * readAt(buffers.sopc, k),
   }),
   defineDerivedEquation({
     key: "tf",
     inputs: ["mtf", "dtf", "fce"],
     compute: ({ k, buffers }) =>
       Math.min(
-        buffers.mtf[k]!,
-        buffers.mtf[k]! * (1 - buffers.fce[k]!) + buffers.dtf[k]! * buffers.fce[k]!,
+        readAt(buffers.mtf, k),
+        readAt(buffers.mtf, k) * (1 - readAt(buffers.fce, k)) + readAt(buffers.dtf, k) * readAt(buffers.fce, k),
       ),
   }),
   defineDerivedEquation({
     key: "b",
     inputs: ["d", "tf", "p2", "rlt"],
     compute: ({ k, t, buffers, constants }) =>
-      clip(buffers.d[k]!, buffers.tf[k]! * buffers.p2[k]! * 0.5 / constants.rlt, t, constants.pet),
+      clip(readAt(buffers.d, k), readAt(buffers.tf, k) * readAt(buffers.p2, k) * 0.5 / constants.rlt, t, constants.pet),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -495,7 +496,7 @@ export const WORLD3_POPULATION_LEADING_EQUATIONS = [
   defineDerivedEquation({
     key: "fpu",
     inputs: ["pop"],
-    compute: ({ k, buffers, lookups }) => lookups.FPU(buffers.pop[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.FPU(readAt(buffers.pop, k)),
   }),
   defineDerivedEquation({
     key: "lmhs",
@@ -514,12 +515,12 @@ export const WORLD3_POPULATION_LEADING_EQUATIONS = [
     key: "d",
     inputs: ["d1", "d2", "d3", "d4"],
     compute: ({ k, buffers }) =>
-      k === 0 ? 0 : buffers.d1[k - 1]! + buffers.d2[k - 1]! + buffers.d3[k - 1]! + buffers.d4[k - 1]!,
+      k === 0 ? 0 : readAt(buffers.d1, k - 1) + readAt(buffers.d2, k - 1) + readAt(buffers.d3, k - 1) + readAt(buffers.d4, k - 1),
   }),
   defineDerivedEquation({
     key: "cdr",
     inputs: ["d", "pop"],
-    compute: ({ k, buffers }) => 1000 * buffers.d[k]! / buffers.pop[k]!,
+    compute: ({ k, buffers }) => 1000 * readAt(buffers.d, k) / readAt(buffers.pop, k),
   }),
   defineDerivedEquation({
     key: "sfsn",
@@ -545,7 +546,7 @@ export const WORLD3_POPULATION_LEADING_EQUATIONS = [
   defineDerivedEquation({
     key: "cbr",
     inputs: ["b", "pop"],
-    compute: ({ k, buffers }) => (k === 0 ? 0 : 1000 * buffers.b[k - 1]! / buffers.pop[k]!),
+    compute: ({ k, buffers }) => (k === 0 ? 0 : 1000 * readAt(buffers.b, k - 1) / readAt(buffers.pop, k)),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -563,12 +564,12 @@ export const WORLD3_AGRICULTURE_EQUATIONS = [
   defineDerivedEquation({
     key: "falm",
     inputs: ["pfr"],
-    compute: ({ k, buffers, lookups }) => lookups.FALM(buffers.pfr[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.FALM(readAt(buffers.pfr, k)),
   }),
   defineDerivedEquation({
     key: "aiph",
     inputs: ["ai", "falm", "al"],
-    compute: ({ k, buffers }) => buffers.ai[k]! * (1 - buffers.falm[k]!) / buffers.al[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.ai, k) * (1 - readAt(buffers.falm, k)) / readAt(buffers.al, k),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -576,13 +577,13 @@ export const WORLD3_POLLUTION_EQUATIONS = [
   defineDerivedEquation({
     key: "ppolx",
     inputs: ["ppol", "ppol70"],
-    compute: ({ k, buffers, constants }) => buffers.ppol[k]! / constants.ppol70,
+    compute: ({ k, buffers, constants }) => readAt(buffers.ppol, k) / constants.ppol70,
   }),
   defineDerivedEquation({
     key: "ppgao",
     inputs: ["aiph", "al", "fipm", "amti"],
     compute: ({ k, buffers, constants }) =>
-      buffers.aiph[k]! * buffers.al[k]! * constants.fipm * constants.amti,
+      readAt(buffers.aiph, k) * readAt(buffers.al, k) * constants.fipm * constants.amti,
   }),
   defineDerivedEquation({
     key: "ppapr",
@@ -593,8 +594,8 @@ export const WORLD3_POLLUTION_EQUATIONS = [
     key: "ppasr",
     inputs: ["ppol", "ppolx", "ahl70"],
     compute: ({ k, buffers, constants, lookups }) => {
-      const ahlm = lookups.AHLM(buffers.ppolx[k]!);
-      return buffers.ppol[k]! / (ahlm * constants.ahl70 * 1.4);
+      const ahlm = lookups.AHLM(readAt(buffers.ppolx, k));
+      return readAt(buffers.ppol, k) / (ahlm * constants.ahl70 * 1.4);
     },
   }),
 ] as const satisfies readonly World3DerivedEquation[];
@@ -603,55 +604,55 @@ export const WORLD3_CROSS_SECTOR_EQUATIONS = [
   defineDerivedEquation({
     key: "hsapc",
     inputs: ["sopc"],
-    compute: ({ k, buffers, lookups }) => lookups.HSAPC(buffers.sopc[k]!),
+    compute: ({ k, buffers, lookups }) => lookups.HSAPC(readAt(buffers.sopc, k)),
   }),
   defineDerivedEquation({
     key: "io",
     inputs: ["ic", "fcaor", "cuf"],
     compute: (context) =>
-      context.buffers.ic[context.k]! *
-      (1 - context.buffers.fcaor[context.k]!) *
-      context.buffers.cuf[context.k]! /
+      readAt(context.buffers.ic, context.k) *
+      (1 - readAt(context.buffers.fcaor, context.k)) *
+      readAt(context.buffers.cuf, context.k) /
       requireWorld3RuntimeValue(context, "icor"),
   }),
   defineDerivedEquation({
     key: "iopc",
     inputs: ["io", "pop"],
-    compute: ({ k, buffers }) => buffers.io[k]! / buffers.pop[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.io, k) / readAt(buffers.pop, k),
   }),
   defineDerivedEquation({
     key: "pjis",
     inputs: ["ic", "iopc"],
-    compute: ({ k, buffers, lookups }) => buffers.ic[k]! * lookups.JPICU(buffers.iopc[k]!),
+    compute: ({ k, buffers, lookups }) => readAt(buffers.ic, k) * lookups.JPICU(readAt(buffers.iopc, k)),
   }),
   defineDerivedEquation({
     key: "pjas",
     inputs: ["aiph", "al"],
-    compute: ({ k, buffers, lookups }) => lookups.JPH(buffers.aiph[k]!) * buffers.al[k]!,
+    compute: ({ k, buffers, lookups }) => lookups.JPH(readAt(buffers.aiph, k)) * readAt(buffers.al, k),
   }),
   defineDerivedEquation({
     key: "j",
     inputs: ["pjis", "pjas", "pjss"],
-    compute: ({ k, buffers }) => buffers.pjis[k]! + buffers.pjas[k]! + buffers.pjss[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.pjis, k) + readAt(buffers.pjas, k) + readAt(buffers.pjss, k),
   }),
   defineDerivedEquation({
     key: "luf",
     inputs: ["j", "lf"],
-    compute: ({ k, buffers }) => buffers.j[k]! / buffers.lf[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.j, k) / readAt(buffers.lf, k),
   }),
   defineDerivedEquation({
     key: "ifpc",
     inputs: ["iopc"],
     compute: ({ k, t, buffers, lookups, policyYear }) =>
-      clip(lookups.IFPC2(buffers.iopc[k]!), lookups.IFPC1(buffers.iopc[k]!), t, policyYear),
+      clip(lookups.IFPC2(readAt(buffers.iopc, k)), lookups.IFPC1(readAt(buffers.iopc, k)), t, policyYear),
   }),
   defineDerivedEquation({
     key: "lymap",
     inputs: ["io", "io70"],
     compute: ({ k, t, buffers, constants, lookups, policyYear }) =>
       clip(
-        lookups.LYMAP2(buffers.io[k]! / constants.io70),
-        lookups.LYMAP1(buffers.io[k]! / constants.io70),
+        lookups.LYMAP2(readAt(buffers.io, k) / constants.io70),
+        lookups.LYMAP1(readAt(buffers.io, k) / constants.io70),
         t,
         policyYear,
       ),
@@ -659,16 +660,16 @@ export const WORLD3_CROSS_SECTOR_EQUATIONS = [
   defineDerivedEquation({
     key: "lfd",
     inputs: ["lfert", "ppolx"],
-    compute: ({ k, buffers, lookups }) => buffers.lfert[k]! * lookups.LFDR(buffers.ppolx[k]!),
+    compute: ({ k, buffers, lookups }) => readAt(buffers.lfert, k) * lookups.LFDR(readAt(buffers.ppolx, k)),
   }),
   defineDerivedEquation({
     key: "ly",
     inputs: ["lfert", "lymap"],
     compute: (context) =>
       requireWorld3RuntimeValue(context, "lyf") *
-      context.buffers.lfert[context.k]! *
+      readAt(context.buffers.lfert, context.k) *
       requireWorld3RuntimeValue(context, "lymc") *
-      context.buffers.lymap[context.k]!,
+      readAt(context.buffers.lymap, context.k),
   }),
   defineDerivedEquation({
     key: "llmy",
@@ -676,8 +677,8 @@ export const WORLD3_CROSS_SECTOR_EQUATIONS = [
     // Switches at its own time (LLMYTM, default 4000 as in World3-03), not PYEAR.
     compute: ({ k, t, buffers, constants, lookups }) =>
       clip(
-        lookups.LLMY2(buffers.ly[k]! / constants.ilf),
-        lookups.LLMY1(buffers.ly[k]! / constants.ilf),
+        lookups.LLMY2(readAt(buffers.ly, k) / constants.ilf),
+        lookups.LLMY1(readAt(buffers.ly, k) / constants.ilf),
         t,
         constants.llmytm,
       ),
@@ -686,13 +687,13 @@ export const WORLD3_CROSS_SECTOR_EQUATIONS = [
     key: "lrui",
     inputs: ["iopc", "pop", "uil", "uildt"],
     compute: ({ k, buffers, constants, lookups }) =>
-      Math.max(0, (lookups.UILPC(buffers.iopc[k]!) * buffers.pop[k]! - buffers.uil[k]!) / constants.uildt),
+      Math.max(0, (lookups.UILPC(readAt(buffers.iopc, k)) * readAt(buffers.pop, k) - readAt(buffers.uil, k)) / constants.uildt),
   }),
   defineDerivedEquation({
     key: "lfr",
     inputs: ["lfert", "ilf"],
     compute: (context) =>
-      (context.constants.ilf - context.buffers.lfert[context.k]!) /
+      (context.constants.ilf - readAt(context.buffers.lfert, context.k)) /
       requireWorld3RuntimeValue(context, "lfrt"),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
@@ -703,10 +704,10 @@ export const WORLD3_CROSS_SECTOR_RESOURCE_EQUATIONS = [
     inputs: ["pop", "nr"],
     compute: (context) => {
       const { k, dt, buffers } = context;
-      const demand = buffers.pop[k]! *
+      const demand = readAt(buffers.pop, k) *
         requireWorld3RuntimeValue(context, "pcrum") *
         requireWorld3RuntimeValue(context, "nruf");
-      return Math.min(demand, buffers.nr[k]! / dt);
+      return Math.min(demand, readAt(buffers.nr, k) / dt);
     },
   }),
 ] as const satisfies readonly World3DerivedEquation[];
@@ -716,7 +717,7 @@ export const WORLD3_POPULATION_FEEDBACK_PRIMARY_EQUATIONS = [
     key: "lmc",
     inputs: ["fpu"],
     compute: (context) =>
-      1 - requireWorld3RuntimeValue(context, "cmi") * context.buffers.fpu[context.k]!,
+      1 - requireWorld3RuntimeValue(context, "cmi") * readAt(context.buffers.fpu, context.k),
   }),
   defineDerivedEquation({
     key: "dcfs",
@@ -726,7 +727,7 @@ export const WORLD3_POPULATION_FEEDBACK_PRIMARY_EQUATIONS = [
         2.0,
         context.constants.dcfsn *
           context.lookups.FRSN(requireWorld3RuntimeValue(context, "fie")) *
-          context.buffers.sfsn[context.k]!,
+          readAt(context.buffers.sfsn, context.k),
         context.t,
         context.constants.zpgt,
       ),
@@ -734,25 +735,25 @@ export const WORLD3_POPULATION_FEEDBACK_PRIMARY_EQUATIONS = [
   defineDerivedEquation({
     key: "dtf",
     inputs: ["dcfs", "cmple"],
-    compute: ({ k, buffers }) => buffers.dcfs[k]! * buffers.cmple[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.dcfs, k) * readAt(buffers.cmple, k),
   }),
   defineDerivedEquation({
     key: "f",
     inputs: ["ly", "al"],
-    compute: ({ k, buffers, constants }) => buffers.ly[k]! * buffers.al[k]! * constants.lfh * (1 - constants.pl),
+    compute: ({ k, buffers, constants }) => readAt(buffers.ly, k) * readAt(buffers.al, k) * constants.lfh * (1 - constants.pl),
   }),
   defineDerivedEquation({
     key: "fpc",
     inputs: ["f", "pop"],
-    compute: ({ k, buffers }) => buffers.f[k]! / buffers.pop[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.f, k) / readAt(buffers.pop, k),
   }),
   defineDerivedEquation({
     key: "fioaa",
     inputs: ["fpc", "ifpc"],
     compute: ({ k, t, buffers, lookups, policyYear }) =>
       clip(
-        lookups.FIOAA2(buffers.fpc[k]! / buffers.ifpc[k]!),
-        lookups.FIOAA1(buffers.fpc[k]! / buffers.ifpc[k]!),
+        lookups.FIOAA2(readAt(buffers.fpc, k) / readAt(buffers.ifpc, k)),
+        lookups.FIOAA1(readAt(buffers.fpc, k) / readAt(buffers.ifpc, k)),
         t,
         policyYear,
       ),
@@ -760,12 +761,12 @@ export const WORLD3_POPULATION_FEEDBACK_PRIMARY_EQUATIONS = [
   defineDerivedEquation({
     key: "tai",
     inputs: ["io", "fioaa"],
-    compute: ({ k, buffers }) => buffers.io[k]! * buffers.fioaa[k]!,
+    compute: ({ k, buffers }) => readAt(buffers.io, k) * readAt(buffers.fioaa, k),
   }),
   defineDerivedEquation({
     key: "fr",
     inputs: ["fpc", "sfpc"],
-    compute: ({ k, buffers, constants }) => buffers.fpc[k]! / constants.sfpc,
+    compute: ({ k, buffers, constants }) => readAt(buffers.fpc, k) / constants.sfpc,
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -774,20 +775,20 @@ export const WORLD3_POPULATION_FEEDBACK_LATE_EQUATIONS = [
     key: "ldr",
     inputs: ["tai", "pal", "palt"],
     compute: (context) =>
-      context.buffers.tai[context.k]! *
+      readAt(context.buffers.tai, context.k) *
       requireWorld3RuntimeValue(context, "fiald") /
-      context.lookups.DCPH(context.buffers.pal[context.k]! / context.constants.palt),
+      context.lookups.DCPH(readAt(context.buffers.pal, context.k) / context.constants.palt),
   }),
   defineDerivedEquation({
     key: "cai",
     inputs: ["tai"],
     compute: (context) =>
-      context.buffers.tai[context.k]! * (1 - requireWorld3RuntimeValue(context, "fiald")),
+      readAt(context.buffers.tai, context.k) * (1 - requireWorld3RuntimeValue(context, "fiald")),
   }),
   defineDerivedEquation({
     key: "ler",
     inputs: ["al", "llmy", "alln"],
-    compute: ({ k, buffers, constants }) => buffers.al[k]! / (constants.alln * buffers.llmy[k]!),
+    compute: ({ k, buffers, constants }) => readAt(buffers.al, k) / (constants.alln * readAt(buffers.llmy, k)),
   }),
   // ── AI pollution sector (Guliyeva et al. 2025) ───────────────
   defineDerivedEquation({
@@ -800,7 +801,7 @@ export const WORLD3_POPULATION_FEEDBACK_LATE_EQUATIONS = [
     key: "aiout",
     inputs: ["io", "aiofrac"],
     compute: ({ k, t, buffers }) =>
-      t >= 2020 ? buffers.aiofrac[k]! * buffers.io[k]! : 0,
+      t >= 2020 ? readAt(buffers.aiofrac, k) * readAt(buffers.io, k) : 0,
   }),
   defineDerivedEquation({
     key: "aipi",
@@ -824,7 +825,7 @@ export const WORLD3_POPULATION_FEEDBACK_LATE_EQUATIONS = [
     key: "ppgai",
     inputs: ["aiout", "aipi", "aiptcm"],
     compute: ({ k, t, buffers }) =>
-      t < 2020 || t > 2100 ? 0 : buffers.aiout[k]! * buffers.aipi[k]! / buffers.aiptcm[k]!,
+      t < 2020 || t > 2100 ? 0 : readAt(buffers.aiout, k) * readAt(buffers.aipi, k) / readAt(buffers.aiptcm, k),
   }),
   // ─────────────────────────────────────────────────────────────
   defineDerivedEquation({
@@ -832,12 +833,12 @@ export const WORLD3_POPULATION_FEEDBACK_LATE_EQUATIONS = [
     inputs: ["pop", "ppgao", "ppgai", "frpm", "imef", "imti"],
     compute: (context) =>
       (requireWorld3RuntimeValue(context, "pcrum") *
-        context.buffers.pop[context.k]! *
+        readAt(context.buffers.pop, context.k) *
         context.constants.frpm *
         context.constants.imef *
         context.constants.imti +
-        context.buffers.ppgao[context.k]! +
-        context.buffers.ppgai[context.k]!) *
+        readAt(context.buffers.ppgao, context.k) +
+        readAt(context.buffers.ppgai, context.k)) *
       requireWorld3RuntimeValue(context, "ppgf"),
   }),
   defineDerivedEquation({
@@ -846,9 +847,9 @@ export const WORLD3_POPULATION_FEEDBACK_LATE_EQUATIONS = [
     compute: (context) =>
       context.constants.len *
       requireWorld3RuntimeValue(context, "lmf") *
-      context.buffers.lmhs[context.k]! *
+      readAt(context.buffers.lmhs, context.k) *
       requireWorld3RuntimeValue(context, "lmp") *
-      context.buffers.lmc[context.k]!,
+      readAt(context.buffers.lmc, context.k),
   }),
 ] as const satisfies readonly World3DerivedEquation[];
 
@@ -872,12 +873,12 @@ export const WORLD3_CROSS_SECTOR_PHASES = [
     defineRuntimeValue({
       key: "lymc",
       inputs: ["aiph"],
-      compute: ({ k, buffers, lookups }) => lookups.LYMC(buffers.aiph[k]!),
+      compute: ({ k, buffers, lookups }) => lookups.LYMC(readAt(buffers.aiph, k)),
     }),
     defineRuntimeValue({
       key: "lfrt",
       inputs: ["falm"],
-      compute: ({ k, buffers, lookups }) => lookups.LFRT(buffers.falm[k]!),
+      compute: ({ k, buffers, lookups }) => lookups.LFRT(readAt(buffers.falm, k)),
     }),
   ]),
   defineEquationPhase("cross-sector-primary", WORLD3_CROSS_SECTOR_EQUATIONS),
@@ -885,7 +886,7 @@ export const WORLD3_CROSS_SECTOR_PHASES = [
     defineRuntimeValue({
       key: "pcrum",
       inputs: ["iopc"],
-      compute: ({ k, buffers, lookups }) => lookups.PCRUM(buffers.iopc[k]!),
+      compute: ({ k, buffers, lookups }) => lookups.PCRUM(readAt(buffers.iopc, k)),
     }),
   ]),
   defineEquationPhase("cross-sector-allocation", WORLD3_CAPITAL_ALLOCATION_EQUATIONS),
@@ -907,21 +908,21 @@ export const WORLD3_POPULATION_FEEDBACK_PHASES = [
     defineRuntimeValue({
       key: "lymc",
       inputs: ["aiph"],
-      compute: ({ k, buffers, lookups }) => lookups.LYMC(buffers.aiph[k]!),
+      compute: ({ k, buffers, lookups }) => lookups.LYMC(readAt(buffers.aiph, k)),
     }),
   ]),
   defineRuntimePhase("population-feedback-primary-runtime", [
     defineRuntimeValue({
       key: "cmi",
       inputs: ["iopc"],
-      compute: ({ k, buffers, lookups }) => lookups.CMI(buffers.iopc[k]!),
+      compute: ({ k, buffers, lookups }) => lookups.CMI(readAt(buffers.iopc, k)),
     }),
     defineRuntimeValue({
       key: "fie",
       inputs: ["iopc"],
       compute: (context) => {
         const aiopc = requireWorld3RuntimeValue(context, "aiopc");
-        return aiopc === 0 ? 0 : (context.buffers.iopc[context.k]! - aiopc) / aiopc;
+        return aiopc === 0 ? 0 : (readAt(context.buffers.iopc, context.k) - aiopc) / aiopc;
       },
     }),
   ]),
@@ -932,15 +933,15 @@ export const WORLD3_POPULATION_FEEDBACK_PHASES = [
       inputs: ["ly", "aiph"],
       compute: (context) =>
         requireWorld3RuntimeValue(context, "alai") *
-        context.buffers.ly[context.k]! *
-        context.lookups.MLYMC(context.buffers.aiph[context.k]!) /
+        readAt(context.buffers.ly, context.k) *
+        context.lookups.MLYMC(readAt(context.buffers.aiph, context.k)) /
         requireWorld3RuntimeValue(context, "lymc"),
     }),
     defineRuntimeValue({
       key: "mpld",
       inputs: ["ly", "pal", "palt", "sd"],
       compute: ({ k, buffers, constants, lookups }) =>
-        buffers.ly[k]! / (lookups.DCPH(buffers.pal[k]! / constants.palt) * constants.sd),
+        readAt(buffers.ly, k) / (lookups.DCPH(readAt(buffers.pal, k) / constants.palt) * constants.sd),
     }),
     defineRuntimeValue({
       key: "fiald",
@@ -953,12 +954,12 @@ export const WORLD3_POPULATION_FEEDBACK_PHASES = [
     defineRuntimeValue({
       key: "lmf",
       inputs: ["fpc", "sfpc"],
-      compute: ({ k, buffers, constants, lookups }) => lookups.LMF(buffers.fpc[k]! / constants.sfpc),
+      compute: ({ k, buffers, constants, lookups }) => lookups.LMF(readAt(buffers.fpc, k) / constants.sfpc),
     }),
     defineRuntimeValue({
       key: "lmp",
       inputs: ["ppolx"],
-      compute: ({ k, buffers, lookups }) => lookups.LMP(buffers.ppolx[k]!),
+      compute: ({ k, buffers, lookups }) => lookups.LMP(readAt(buffers.ppolx, k)),
     }),
   ]),
   defineEquationPhase("population-feedback-late", WORLD3_POPULATION_FEEDBACK_LATE_EQUATIONS),
@@ -968,27 +969,27 @@ export const WORLD3_POPULATION_LEADING_INTEGRATOR_PHASE = defineRuntimePhase("po
   defineRuntimeValue({
     key: "ehspc",
     inputs: ["hsid"],
-    compute: (ctx) => ctx.integrators!.smooth_hsapc.step(ctx.k, ctx.constants.hsid),
+    compute: (ctx) => requireWorld3Integrators(ctx).smooth_hsapc.step(ctx.k, ctx.constants.hsid),
   }),
   defineRuntimeValue({
     key: "aiopc",
     inputs: ["ieat"],
-    compute: (ctx) => ctx.integrators!.smooth_iopc.step(ctx.k, ctx.constants.ieat),
+    compute: (ctx) => requireWorld3Integrators(ctx).smooth_iopc.step(ctx.k, ctx.constants.ieat),
   }),
   defineRuntimeValue({
     key: "diopc",
     inputs: ["sad"],
-    compute: (ctx) => ctx.integrators!.dlinf3_iopc.step(ctx.k, ctx.constants.sad),
+    compute: (ctx) => requireWorld3Integrators(ctx).dlinf3_iopc.step(ctx.k, ctx.constants.sad),
   }),
   defineRuntimeValue({
     key: "ple",
     inputs: ["lpd"],
-    compute: (ctx) => ctx.integrators!.dlinf3_le.step(ctx.k, ctx.constants.lpd),
+    compute: (ctx) => requireWorld3Integrators(ctx).dlinf3_le.step(ctx.k, ctx.constants.lpd),
   }),
   defineRuntimeValue({
     key: "fcfpc",
     inputs: ["hsid"],
-    compute: (ctx) => ctx.integrators!.dlinf3_fcapc.step(ctx.k, ctx.constants.hsid),
+    compute: (ctx) => requireWorld3Integrators(ctx).dlinf3_fcapc.step(ctx.k, ctx.constants.hsid),
   }),
 ]);
 
@@ -996,7 +997,7 @@ export const WORLD3_CAPITAL_INTEGRATOR_PHASE = defineRuntimePhase("capital-integ
   defineRuntimeValue({
     key: "lufd",
     inputs: ["lufdt"],
-    compute: (ctx) => ctx.integrators!.smooth_luf.step(ctx.k, ctx.constants.lufdt),
+    compute: (ctx) => requireWorld3Integrators(ctx).smooth_luf.step(ctx.k, ctx.constants.lufdt),
   }),
 ]);
 
@@ -1009,12 +1010,12 @@ export const WORLD3_AGRICULTURE_INTEGRATOR_PHASE = defineRuntimePhase("agricultu
   defineRuntimeValue({
     key: "ai",
     inputs: [],
-    compute: (ctx) => ctx.integrators!.smooth_cai.step(ctx.k, requireWorld3RuntimeValue(ctx, "alai")),
+    compute: (ctx) => requireWorld3Integrators(ctx).smooth_cai.step(ctx.k, requireWorld3RuntimeValue(ctx, "alai")),
   }),
   defineRuntimeValue({
     key: "pfr",
     inputs: ["fspd"],
-    compute: (ctx) => ctx.integrators!.smooth_fr.step(ctx.k, ctx.constants.fspd),
+    compute: (ctx) => requireWorld3Integrators(ctx).smooth_fr.step(ctx.k, ctx.constants.fspd),
   }),
 ]);
 
@@ -1027,7 +1028,7 @@ export const WORLD3_POLLUTION_INTEGRATOR_PHASE = defineRuntimePhase("pollution-i
   defineRuntimeValue({
     key: "ppapr",
     inputs: [],
-    compute: (ctx) => ctx.integrators!.delay3_ppgr.step(ctx.k, requireWorld3RuntimeValue(ctx, "pptd")),
+    compute: (ctx) => requireWorld3Integrators(ctx).delay3_ppgr.step(ctx.k, requireWorld3RuntimeValue(ctx, "pptd")),
   }),
   defineRuntimeValue({
     key: "ppgf",

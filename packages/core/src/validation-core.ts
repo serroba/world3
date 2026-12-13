@@ -1,3 +1,4 @@
+import { readAt } from "./runtime-primitives.js";
 import type { SimulationResult } from "./simulation-contracts.js";
 import type { World3VariableKey } from "./world3-keys.js";
 import type { ValidationDataResponse } from "./owid-data.js";
@@ -82,7 +83,7 @@ function interpolateAt(
   }
 
   const result: number[] = [];
-  const sourceMin = xSource[0]!;
+  const sourceMin = readAt(xSource, 0);
   const sourceMax = xSource.at(-1) ?? sourceMin;
 
   for (const targetX of xTarget) {
@@ -152,7 +153,7 @@ function alignObservedAndSimulatedSeries(
     return { years: [], observedValues: [], simulatedValues: [] };
   }
 
-  const simulationStart = simulationYears[0]!;
+  const simulationStart = readAt(simulationYears, 0);
   const simulationEnd = simulationYears.at(-1) ?? simulationStart;
   const overlappingYears: number[] = [];
   const overlappingObservedValues: number[] = [];
@@ -310,7 +311,7 @@ export function validateSimulationResult(
       continue;
     }
 
-    const start = alignedSeries.years[0]!;
+    const start = readAt(alignedSeries.years, 0);
     const end = alignedSeries.years.at(-1) ?? start;
     overlapStart = Math.min(overlapStart, start);
     overlapEnd = Math.max(overlapEnd, end);
